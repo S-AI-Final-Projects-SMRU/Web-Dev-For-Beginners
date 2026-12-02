@@ -21,19 +21,107 @@ In other words, a closure gives you access to an outer function’s scope
 from an inner function." Create a closure so that you can track the dragged element*/
 
 function dragElement(terrariumElement) {
+	if (!terrariumElement) {
+		return;
+	}
+
 	//set 4 positions for positioning on the screen
 	let pos1 = 0,
 		pos2 = 0,
 		pos3 = 0,
 		pos4 = 0;
+	let isKeyboardDragging = false;
+	let startTop = '';
+	let startLeft = '';
+	const KEYBOARD_STEP = 10;
+	const KEYBOARD_LARGE_STEP = 25;
+
+	terrariumElement.dataset.dragging = 'false';
 	terrariumElement.onpointerdown = pointerDrag;
+	terrariumElement.onkeydown = handleKeyDown;
+	terrariumElement.onblur = handleBlur;
+
+	function setDragState(active) {
+		terrariumElement.dataset.dragging = active ? 'true' : 'false';
+		terrariumElement.classList.toggle('is-dragging', active);
+		terrariumElement.setAttribute('aria-pressed', active ? 'true' : 'false');
+	}
+
+	function moveElementBy(deltaX, deltaY) {
+		terrariumElement.style.top = terrariumElement.offsetTop + deltaY + 'px';
+		terrariumElement.style.left = terrariumElement.offsetLeft + deltaX + 'px';
+	}
+
+	function stopKeyboardDrag(restorePosition = false) {
+		if (!isKeyboardDragging) {
+			return;
+		}
+		if (restorePosition) {
+			terrariumElement.style.top = startTop;
+			terrariumElement.style.left = startLeft;
+		}
+		isKeyboardDragging = false;
+		setDragState(false);
+	}
+
+	function handleKeyDown(e) {
+		if (e.key === 'Enter' || e.key === ' ') {
+			e.preventDefault();
+			if (isKeyboardDragging) {
+				stopKeyboardDrag(false);
+			} else {
+				startTop = terrariumElement.style.top;
+				startLeft = terrariumElement.style.left;
+				isKeyboardDragging = true;
+				setDragState(true);
+			}
+			return;
+		}
+
+		if (!isKeyboardDragging) {
+			return;
+		}
+
+		const step = e.shiftKey ? KEYBOARD_LARGE_STEP : KEYBOARD_STEP;
+
+		switch (e.key) {
+			case 'ArrowUp':
+				e.preventDefault();
+				moveElementBy(0, -step);
+				break;
+			case 'ArrowDown':
+				e.preventDefault();
+				moveElementBy(0, step);
+				break;
+			case 'ArrowLeft':
+				e.preventDefault();
+				moveElementBy(-step, 0);
+				break;
+			case 'ArrowRight':
+				e.preventDefault();
+				moveElementBy(step, 0);
+				break;
+			case 'Escape':
+				e.preventDefault();
+				stopKeyboardDrag(true);
+				break;
+		}
+	}
+
+	function handleBlur() {
+		stopKeyboardDrag(false);
+	}
 
 	function pointerDrag(e) {
 		e.preventDefault();
+		if (isKeyboardDragging) {
+			stopKeyboardDrag(false);
+		}
 		console.log(e);
 		// get the initial mouse cursor position for pos3 and pos4
 		pos3 = e.clientX;
 		pos4 = e.clientY;
+		setDragState(true);
 		// when the mouse moves, start the drag
 		document.onpointermove = elementDrag;
 		// when the mouse is lifted, stop the drag
@@ -52,13 +140,15 @@ function dragElement(terrariumElement) {
 		pos4 = e.clientY;
 		console.log(pos1, pos2, pos3, pos4);
 		// set the element's new position:
-		terrariumElement.style.top = terrariumElement.offsetTop - pos2 + 'px';
-		terrariumElement.style.left = terrariumElement.offsetLeft - pos1 + 'px';
+		moveElementBy(-pos1, -pos2);
 	}
 
 	function stopElementDrag() {
 		// stop calculating when mouse is released
 		document.onpointerup = null;
 		document.onpointermove = null;
+		if (!isKeyboardDragging) {
+			setDragState(false);
+		}
 	}
 }
