@@ -30,6 +30,7 @@ function dragElement(terrariumElement) {
 		pos2 = 0,
 		pos3 = 0,
 		pos4 = 0;
+	let isPointerDragging = false;
 	let isKeyboardDragging = false;
 	let startTop = '';
 	let startLeft = '';
@@ -38,6 +39,7 @@ function dragElement(terrariumElement) {
 
 	terrariumElement.dataset.dragging = 'false';
 	terrariumElement.onpointerdown = pointerDrag;
+	terrariumElement.onpointercancel = stopElementDrag;
 	terrariumElement.onkeydown = handleKeyDown;
 	terrariumElement.onblur = handleBlur;
 
@@ -70,6 +72,9 @@ function dragElement(terrariumElement) {
 			if (isKeyboardDragging) {
 				stopKeyboardDrag(false);
 			} else {
+				if (isPointerDragging) {
+					stopElementDrag();
+				}
 				startTop = terrariumElement.style.top;
 				startLeft = terrariumElement.style.left;
 				isKeyboardDragging = true;
@@ -113,7 +118,13 @@ function dragElement(terrariumElement) {
 	}
 
 	function pointerDrag(e) {
+		if (e.pointerType === 'mouse' && e.button !== 0) {
+			return;
+		}
 		e.preventDefault();
+		if (typeof document.onpointerup === 'function') {
+			document.onpointerup();
+		}
 		if (isKeyboardDragging) {
 			stopKeyboardDrag(false);
 		}
@@ -121,11 +132,14 @@ function dragElement(terrariumElement) {
 		// get the initial mouse cursor position for pos3 and pos4
 		pos3 = e.clientX;
 		pos4 = e.clientY;
+		isPointerDragging = true;
 		setDragState(true);
 		// when the mouse moves, start the drag
 		document.onpointermove = elementDrag;
-		// when the mouse is lifted, stop the drag
+		// when the mouse is lifted or cancelled, stop the drag
 		document.onpointerup = stopElementDrag;
+		document.onpointercancel = stopElementDrag;
+		window.addEventListener('blur', stopElementDrag);
 	}
 
 	function elementDrag(e) {
@@ -144,9 +158,20 @@ function dragElement(terrariumElement) {
 	}
 
 	function stopElementDrag() {
-		// stop calculating when mouse is released
+		if (
+			!isPointerDragging &&
+			!document.onpointermove &&
+			!document.onpointerup &&
+			!document.onpointercancel
+		) {
+			return;
+		}
+		isPointerDragging = false;
+		// stop calculating when mouse is released or pointer input is cancelled
 		document.onpointerup = null;
 		document.onpointermove = null;
+		document.onpointercancel = null;
+		window.removeEventListener('blur', stopElementDrag);
 		if (!isKeyboardDragging) {
 			setDragState(false);
 		}
