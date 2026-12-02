@@ -35,6 +35,22 @@ h1 {
 	max-width: 150%;
 	max-height: 150%;
 	z-index: 2;
+	cursor: grab;
+}
+
+.plant:focus,
+.plant:focus-visible {
+	outline: 3px solid #1b4d45;
+	outline-offset: 2px;
+	border-radius: 6px;
+}
+
+.plant.is-dragging,
+.plant[aria-pressed='true'] {
+	outline: 3px dashed #3a241d;
+	outline-offset: 4px;
+	cursor: grabbing;
+	z-index: 3;
 }
 
 /*https://codepen.io/Rotarepmi/pen/rjpNZY*/
