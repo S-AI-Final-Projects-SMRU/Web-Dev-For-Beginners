@@ -1,0 +1,51 @@
+[
+  {
+    "state": "present",
+    "scheme": "light",
+    "img": {
+      "alt": "plants and people",
+      "complete": true,
+      "naturalWidth": 800,
+      "width": 311.984375,
+      "height": 189.921875,
+      "color": "rgb(0, 0, 0)"
+    },
+    "headingVisible": true,
+    "pageErrors": [],
+    "consoleErrors": []
+  },
+  {
+    "state": "missing",
+    "scheme": "light",
+    "img": {
+      "alt": "plants and people",
+      "complete": true,
+      "naturalWidth": 0,
+      "width": 145,
+      "height": 25.59375,
+      "color": "rgb(0, 0, 0)"
+    },
+    "headingVisible": true,
+    "pageErrors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  {
+    "state": "missing",
+    "scheme": "dark",
+    "img": {
+      "alt": "plants and people",
+      "complete": true,
+      "naturalWidth": 0,
+      "width": 145,
+      "height": 25.59375,
+      "color": "rgb(255, 255, 255)"
+    },
+    "headingVisible": true,
+    "pageErrors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  }
+]
