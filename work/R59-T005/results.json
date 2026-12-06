@@ -1,0 +1,127 @@
+{
+  "status": "PASS",
+  "toolVersions": {
+    "python": "3.15.2",
+    "unittest": "standard library",
+    "os": "Darwin arm64"
+  },
+  "commands": {
+    "example": "python3 2-js-basics/2-functions-methods/applied-labs/r59-t005/example.py",
+    "tests": "python3 -m unittest discover -s 2-js-basics/2-functions-methods/applied-labs/r59-t005 -p \"test_*.py\"",
+    "forcedFailure": "R59_T005_FORCE_FAIL=1 <tests command>"
+  },
+  "checks": {
+    "unit tests pass, nonzero count, exit 0": true,
+    "forced wrong result fails, exit nonzero": true,
+    "scenario statuses match expectation": true,
+    "example output ends with exit 0": true,
+    "tests fail against every deliberate bug": true
+  },
+  "runs": {
+    "normal": {
+      "exit": 0,
+      "tests": 23,
+      "stdout": "",
+      "stderr_tail": [
+        "Ran 23 tests in 0.002s",
+        "",
+        "OK"
+      ]
+    },
+    "forcedFailure": {
+      "exit": 1,
+      "tests": 23,
+      "stdout": "",
+      "stderr_tail": [
+        "Ran 23 tests in 0.002s",
+        "",
+        "FAILED (failures=1)"
+      ]
+    },
+    "example": {
+      "exit": 0,
+      "tests": null,
+      "stdout": "complete-timer-reference: PASS\nmissing-asset: FAIL (missing field: asset)\nunrelated-control: REVIEW (control does not address the named threat)\nSimulation: relevance comes from a local lookup table, not a real service.\nExplanations are not graded; a human reviews them.\n",
+      "stderr_tail": []
+    },
+    "deliberateBugs": {
+      "asset is no longer required": {
+        "exit": 1,
+        "tests": 23,
+        "stdout": "",
+        "stderr_tail": [
+          "Ran 23 tests in 0.003s",
+          "",
+          "FAILED (failures=10, errors=4)"
+        ]
+      },
+      "every control counts as related": {
+        "exit": 1,
+        "tests": 23,
+        "stdout": "",
+        "stderr_tail": [
+          "Ran 23 tests in 0.003s",
+          "",
+          "FAILED (failures=7, errors=4)"
+        ]
+      }
+    }
+  },
+  "scenarios": [
+    {
+      "name": "complete-timer-reference",
+      "input": {
+        "lesson_section": "Functions as parameters for functions",
+        "asset": "The displayDone function reference handed to setTimeout",
+        "threat": "Writing displayDone() with parentheses runs it at once and gives setTimeout undefined, so the timer message never appears",
+        "control": "Pass displayDone without parentheses and cover it with a test that fakes the timer",
+        "residual_risk": "The reference could still be reassigned before the timer fires; unlikely in a one-page lesson"
+      },
+      "expected_status": "pass",
+      "actual": {
+        "status": "pass",
+        "problems": [],
+        "reviews": [],
+        "explanation_graded": false
+      }
+    },
+    {
+      "name": "missing-asset",
+      "input": {
+        "lesson_section": "Functions as parameters for functions",
+        "asset": "",
+        "threat": "Writing displayDone() with parentheses runs it at once and gives setTimeout undefined, so the timer message never appears",
+        "control": "Pass displayDone without parentheses and cover it with a test that fakes the timer",
+        "residual_risk": "The reference could still be reassigned before the timer fires; unlikely in a one-page lesson"
+      },
+      "expected_status": "fail",
+      "actual": {
+        "status": "fail",
+        "problems": [
+          "missing field: asset"
+        ],
+        "reviews": [],
+        "explanation_graded": false
+      }
+    },
+    {
+      "name": "unrelated-control",
+      "input": {
+        "lesson_section": "Functions as parameters for functions",
+        "asset": "The displayDone function reference handed to setTimeout",
+        "threat": "Writing displayDone() with parentheses runs it at once and gives setTimeout undefined, so the timer message never appears",
+        "control": "Choose a friendlier font for the lesson page",
+        "residual_risk": "The timer bug can still happen; the font does not change that"
+      },
+      "expected_status": "review",
+      "actual": {
+        "status": "review",
+        "problems": [],
+        "reviews": [
+          "control does not address the named threat"
+        ],
+        "explanation_graded": false
+      }
+    }
+  ]
+}
