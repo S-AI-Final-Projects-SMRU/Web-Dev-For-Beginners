@@ -241,10 +241,13 @@ function updateRoute() {
   // Attach handlers after DOM is rendered
   attachGlobalHandlers();
 
+  // Set the title before init(): init() may redirect (e.g. to /login) and that
+  // nested route change must keep the last title, not be overwritten here.
+  document.title = route.title;
+
   if (typeof route.init === 'function') {
     Promise.resolve(route.init()).catch(err => console.error(err));
   }
-  document.title = route.title;
 }
 
 // Browser back/forward
