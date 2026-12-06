@@ -1,0 +1,28 @@
+{
+  "loginView": {
+    "path": "/login",
+    "title": "Login",
+    "forms": 1,
+    "titles": 1,
+    "headings": 1,
+    "appChildren": 1
+  },
+  "freshRegisterOneSubmit": {
+    "pageErrors": [
+      "Cannot read properties of null (reading 'find')",
+      "Cannot read properties of null (reading 'find')"
+    ],
+    "note": "one error per submit handler that ran"
+  },
+  "oneLoginSubmit": {
+    "callsDuringOneSubmit": {
+      "getAccount": 4,
+      "updateRoute": 2,
+      "navigate": 2
+    },
+    "historyEntriesAdded": 2
+  },
+  "pageErrors": [],
+  "node": "v26.14.0",
+  "chromium": "159.0.8154.6"
+}
