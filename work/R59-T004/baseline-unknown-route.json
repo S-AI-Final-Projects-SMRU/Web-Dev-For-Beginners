@@ -1,0 +1,12 @@
+{
+  "appDir": "7-bank-project/solution",
+  "afterUnknownRoute": {
+    "path": "/login",
+    "title": "Login",
+    "callsToNavigate": 3,
+    "callsToUpdateRoute": 3,
+    "historyEntriesAdded": 3
+  },
+  "pageErrors": [],
+  "chromium": "159.0.8154.6"
+}
