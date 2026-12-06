@@ -318,6 +318,9 @@ async function updateAccountData() {
 
 async function refresh() {
   await updateAccountData();
+  // updateAccountData() already logged out when there is no account; stop here
+  // so the redirect to /login is not repeated by updateDashboard().
+  if (!state.account) return;
   updateDashboard();
 }
 
