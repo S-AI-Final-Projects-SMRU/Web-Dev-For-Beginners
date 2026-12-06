@@ -1,0 +1,128 @@
+// R59-T003: popup initialization and the header image fallback.
+// Run: node tests/course/r59-t003.mjs
+// R59_T003_FORCE_FAIL=1 expects the wrong alt text, to prove a failed assertion exits non-zero.
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import http from 'node:http';
+import { createRequire } from 'node:module';
+import path from 'node:path';
+import { chromium } from 'playwright';
+
+const require = createRequire(import.meta.url);
+const root = path.resolve(import.meta.dirname, '../..');
+const dist = path.join(root, '5-browser-extension/start/dist');
+const forceFail = process.env.R59_T003_FORCE_FAIL === '1';
+const ALT = forceFail ? 'deliberately wrong text' : 'plants and people';
+const IMAGE = '**/images/plants-people.png'; // failed-asset fixture target
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png' };
+
+const server = http.createServer(async (req, res) => {
+	try {
+		const file = path.join(dist, new URL(req.url, 'http://localhost').pathname);
+		const body = await fs.readFile(file);
+		res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] }).end(body);
+	} catch {
+		res.writeHead(404).end();
+	}
+});
+
+const checks = [];
+function check(name, input, expected, actual) {
+	const entry = { name, input, expected, actual, passed: false };
+	checks.push(entry);
+	assert.deepStrictEqual(actual, expected, name);
+	entry.passed = true;
+}
+
+const readState = (page) =>
+	page.locator('img').evaluate((img) => {
+		const box = img.getBoundingClientRect();
+		const heading = document.querySelector('h1').getBoundingClientRect();
+		return {
+			loaded: img.complete && img.naturalWidth > 0,
+			hasSize: box.width > 0 && box.height >= 16,
+			insidePopup: box.left >= 0 && box.right <= innerWidth,
+			aboveHeading: box.bottom <= heading.top,
+			textDiffersFromBackground: getComputedStyle(img).color !== getComputedStyle(document.body).backgroundColor,
+		};
+	});
+
+let browser;
+let failure;
+try {
+	await new Promise((resolve, reject) => {
+		server.once('error', reject);
+		server.listen(0, '127.0.0.1', resolve);
+	});
+	const origin = `http://127.0.0.1:${server.address().port}`;
+	const url = `${origin}/index.html`;
+	assert.ok((await fetch(url)).ok, 'local server is not ready');
+	browser = await chromium.launch();
+
+	for (const colorScheme of ['light', 'dark']) {
+		const context = await browser.newContext({ viewport: { width: 360, height: 600 }, colorScheme });
+		const page = await context.newPage();
+		const pageErrors = [];
+		const consoleErrors = [];
+		const externalRequests = [];
+		page.on('pageerror', (error) => pageErrors.push(error.message));
+		page.on('console', (message) => {
+			if (message.type() === 'error') consoleErrors.push(new URL(message.location().url || url).pathname);
+		});
+		page.on('request', (request) => {
+			if (!request.url().startsWith(origin)) externalRequests.push(request.url());
+		});
+		const named = () => page.getByRole('img', { name: ALT, exact: true }).count();
+		const rendered = { hasSize: true, insidePopup: true, aboveHeading: true, textDiffersFromBackground: true };
+
+		await page.route(IMAGE, (route) => route.fulfill({ status: 404, body: '' }));
+		await page.goto(url, { waitUntil: 'load' });
+		check(`${colorScheme}: popup initializes without extension APIs`, 'plain web page, no chrome.runtime',
+			{ extensionRuntime: false, heading: 'Welcome to Your Personal Carbon Trigger!' },
+			{
+				extensionRuntime: await page.evaluate(() => Boolean(globalThis.chrome?.runtime?.id)),
+				heading: await page.locator('h1').innerText(),
+			});
+		check(`${colorScheme}: missing image keeps readable alt text`, 'header image answers 404',
+			{ loaded: false, ...rendered, namedImages: 1 },
+			{ ...(await readState(page)), namedImages: await named() });
+		check(`${colorScheme}: only the fixture's 404 is logged`, 'header image answers 404',
+			['/images/plants-people.png'], [...consoleErrors]);
+
+		consoleErrors.length = 0;
+		await page.unroute(IMAGE);
+		await page.reload({ waitUntil: 'load' });
+		check(`${colorScheme}: restored image recovers`, 'fixture removed, page reloaded',
+			{ loaded: true, ...rendered, namedImages: 1 },
+			{ ...(await readState(page)), namedImages: await named() });
+		check(`${colorScheme}: no errors or external requests`, 'whole run',
+			{ pageErrors: [], consoleErrors: [], externalRequests: [] },
+			{ pageErrors, consoleErrors, externalRequests });
+		await context.close();
+	}
+} catch (error) {
+	failure = error;
+	process.exitCode = 1;
+} finally {
+	const summary = {
+		status: failure ? 'FAIL' : 'PASS',
+		page: '5-browser-extension/start/dist/index.html',
+		toolVersions: {
+			node: process.version,
+			playwright: require('playwright/package.json').version,
+			chromium: browser?.version() ?? null,
+			os: `${process.platform} ${process.arch}`,
+		},
+		checks,
+		failure: failure?.message ?? null,
+	};
+	await browser?.close();
+	server.closeAllConnections();
+	server.close();
+	if (!forceFail) {
+		await fs.mkdir(path.join(root, 'work/R59-T003'), { recursive: true });
+		await fs.writeFile(path.join(root, 'work/R59-T003/results.json'), JSON.stringify(summary, null, 2) + '\n');
+	}
+	console.log(`${summary.status}: ${checks.filter((c) => c.passed).length}/${checks.length} checks`);
+	if (failure) console.error(failure.message);
+}
