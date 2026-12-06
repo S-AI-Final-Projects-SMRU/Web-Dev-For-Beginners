@@ -288,12 +288,16 @@ async function register() {
 }
 
 function attachAuthHandlers() {
+  // attachGlobalHandlers() has already wired these forms on every render;
+  // adding the listeners again would run login() and register() twice per submit.
   const loginForm = qs('loginForm');
-  if (loginForm) {
+  if (loginForm && !loginForm.__wired) {
+    loginForm.__wired = true;
     loginForm.addEventListener('submit', (e) => { e.preventDefault(); login(); });
   }
   const registerForm = qs('registerForm');
-  if (registerForm) {
+  if (registerForm && !registerForm.__wired) {
+    registerForm.__wired = true;
     registerForm.addEventListener('submit', (e) => { e.preventDefault(); register(); });
   }
 }
