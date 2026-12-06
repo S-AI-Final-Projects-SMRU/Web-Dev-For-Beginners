@@ -443,6 +443,40 @@ quadrantChart
 
 > **Modern trend**: Arrow functions are becoming the default choice for many developers because of their concise syntax, but traditional functions still have their place!
 
+### 🧪 Applied lab: passing a service as a function (Python simulation)
+
+<!-- r59-t005:start -->
+In [Functions as parameters for functions](#functions-as-parameters-for-functions), `setTimeout` receives a function and decides when to call it. The lab in [`applied-labs/r59-t005/example.py`](./applied-labs/r59-t005/example.py) applies the same idea to an outside dependency: a rubric checker for three fictional security scenarios (each with an asset, a threat, a control and a residual risk) receives a `relevance(control, threat)` function instead of calling a service itself. A local adapter supplies it, so the lab runs offline and gives the same answer every time.
+
+**This is a simulation.** The adapter is a keyword lookup table. It does not show how a real relevance service behaves: network delay, timeouts, rate limits, sign-in, answers that change between versions, or understanding reworded text. The checker only verifies the structure of an answer; a person must judge the explanation. Where the lab stops, the lesson's `setTimeout` example also differs: JavaScript runs the callback later on the event loop, while this Python example calls the function straight away.
+
+**Prerequisite:** Python 3.9 or newer, standard library only. Nothing is downloaded and no account, GPU or device is needed.
+
+**Invocation** (from the repository root):
+
+```bash
+python3 2-js-basics/2-functions-methods/applied-labs/r59-t005/example.py
+```
+
+**Fixture:** the three scenarios in `SCENARIOS` inside `example.py`: `complete-timer-reference`, `missing-asset` (empty asset) and `unrelated-control` (a control that does not address the threat).
+
+**Expected output:**
+
+```text
+complete-timer-reference: PASS
+missing-asset: FAIL (missing field: asset)
+unrelated-control: REVIEW (control does not address the named threat)
+Simulation: relevance comes from a local lookup table, not a real service.
+Explanations are not graded; a human reviews them.
+```
+
+**Run the tests:**
+
+```bash
+python3 -m unittest discover -s 2-js-basics/2-functions-methods/applied-labs/r59-t005 -p "test_*.py"
+```
+<!-- r59-t005:end -->
+
 ---
 
 
