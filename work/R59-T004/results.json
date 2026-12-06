@@ -1,0 +1,1040 @@
+{
+  "status": "PASS",
+  "page": "7-bank-project/solution/index.html",
+  "toolVersions": {
+    "node": "v26.14.0",
+    "playwright": "1.65.2",
+    "chromium": "159.0.8154.6",
+    "os": "darwin arm64"
+  },
+  "checks": [
+    {
+      "name": "first initialization shows the login view",
+      "input": "open index.html",
+      "expected": {
+        "path": "/login",
+        "title": "Login"
+      },
+      "actual": {
+        "path": "/login",
+        "title": "Login"
+      },
+      "passed": true
+    },
+    {
+      "name": "first initialization builds one of each node and handler",
+      "input": "open index.html",
+      "expected": {
+        "appChildren": 1,
+        "nodes": {
+          "loginForm": 1,
+          "loginTitle": 1,
+          "loginHeading": 1,
+          "registerForm": 1,
+          "balance": 0,
+          "transactionDialog": 0
+        },
+        "submitListeners": {
+          "loginForm": 1,
+          "registerForm": 1,
+          "transactionForm": 0
+        },
+        "windowListeners": {
+          "popstate": 1,
+          "storage": 1
+        },
+        "pendingTimers": 0,
+        "intervals": 0
+      },
+      "actual": {
+        "appChildren": 1,
+        "nodes": {
+          "loginForm": 1,
+          "loginTitle": 1,
+          "loginHeading": 1,
+          "registerForm": 1,
+          "balance": 0,
+          "transactionDialog": 0
+        },
+        "submitListeners": {
+          "loginForm": 1,
+          "registerForm": 1,
+          "transactionForm": 0
+        },
+        "windowListeners": {
+          "popstate": 1,
+          "storage": 1
+        },
+        "pendingTimers": 0,
+        "intervals": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "second initialization (reload) is identical",
+      "input": "reload the page",
+      "expected": {
+        "path": "/login",
+        "title": "Login",
+        "appChildren": 1,
+        "nodes": {
+          "loginForm": 1,
+          "loginTitle": 1,
+          "loginHeading": 1,
+          "registerForm": 1,
+          "balance": 0,
+          "transactionDialog": 0
+        },
+        "submitListeners": {
+          "loginForm": 1,
+          "registerForm": 1,
+          "transactionForm": 0
+        },
+        "windowListeners": {
+          "popstate": 1,
+          "storage": 1
+        },
+        "pendingTimers": 0,
+        "intervals": 0
+      },
+      "actual": {
+        "path": "/login",
+        "title": "Login",
+        "appChildren": 1,
+        "nodes": {
+          "loginForm": 1,
+          "loginTitle": 1,
+          "loginHeading": 1,
+          "registerForm": 1,
+          "balance": 0,
+          "transactionDialog": 0
+        },
+        "submitListeners": {
+          "loginForm": 1,
+          "registerForm": 1,
+          "transactionForm": 0
+        },
+        "windowListeners": {
+          "popstate": 1,
+          "storage": 1
+        },
+        "pendingTimers": 0,
+        "intervals": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "re-rendering the route three times creates no duplicates",
+      "input": "updateRoute() x3",
+      "expected": {
+        "path": "/login",
+        "title": "Login",
+        "appChildren": 1,
+        "nodes": {
+          "loginForm": 1,
+          "loginTitle": 1,
+          "loginHeading": 1,
+          "registerForm": 1,
+          "balance": 0,
+          "transactionDialog": 0
+        },
+        "submitListeners": {
+          "loginForm": 1,
+          "registerForm": 1,
+          "transactionForm": 0
+        },
+        "windowListeners": {
+          "popstate": 1,
+          "storage": 1
+        },
+        "pendingTimers": 0,
+        "intervals": 0
+      },
+      "actual": {
+        "path": "/login",
+        "title": "Login",
+        "appChildren": 1,
+        "nodes": {
+          "loginForm": 1,
+          "loginTitle": 1,
+          "loginHeading": 1,
+          "registerForm": 1,
+          "balance": 0,
+          "transactionDialog": 0
+        },
+        "submitListeners": {
+          "loginForm": 1,
+          "registerForm": 1,
+          "transactionForm": 0
+        },
+        "windowListeners": {
+          "popstate": 1,
+          "storage": 1
+        },
+        "pendingTimers": 0,
+        "intervals": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "re-render ran exactly the three requested updates",
+      "input": "updateRoute() x3",
+      "expected": {
+        "updateRoute": 3
+      },
+      "actual": {
+        "updateRoute": 3
+      },
+      "passed": true
+    },
+    {
+      "name": "initialize twice: no page errors or external requests",
+      "input": "whole scenario",
+      "expected": {
+        "pageErrors": [],
+        "externalRequests": []
+      },
+      "actual": {
+        "pageErrors": [],
+        "externalRequests": []
+      },
+      "passed": true
+    },
+    {
+      "name": "initialize twice: the only console error is the missing font stylesheet",
+      "input": "whole scenario",
+      "expected": [
+        "/assets/fontawesome/css/all.min.css"
+      ],
+      "actual": [
+        "/assets/fontawesome/css/all.min.css"
+      ],
+      "passed": true
+    },
+    {
+      "name": "one login submit runs the work once",
+      "input": "submit login for \"tester\" once",
+      "expected": {
+        "getAccount": 2,
+        "updateRoute": 1,
+        "navigate": 1,
+        "historyEntriesAdded": 1
+      },
+      "actual": {
+        "getAccount": 2,
+        "navigate": 1,
+        "updateRoute": 1,
+        "historyEntriesAdded": 1
+      },
+      "passed": true
+    },
+    {
+      "name": "dashboard route has one of each node and handler",
+      "input": "after login",
+      "expected": {
+        "path": "/dashboard",
+        "title": "My Account",
+        "appChildren": 2,
+        "nodes": {
+          "loginForm": 0,
+          "loginTitle": 0,
+          "loginHeading": 0,
+          "registerForm": 0,
+          "balance": 1,
+          "transactionDialog": 1
+        },
+        "submitListeners": {
+          "loginForm": 0,
+          "registerForm": 0,
+          "transactionForm": 1
+        },
+        "windowListeners": {
+          "popstate": 1,
+          "storage": 1
+        },
+        "pendingTimers": 0,
+        "intervals": 0
+      },
+      "actual": {
+        "path": "/dashboard",
+        "title": "My Account",
+        "appChildren": 2,
+        "nodes": {
+          "loginForm": 0,
+          "loginTitle": 0,
+          "loginHeading": 0,
+          "registerForm": 0,
+          "balance": 1,
+          "transactionDialog": 1
+        },
+        "submitListeners": {
+          "loginForm": 0,
+          "registerForm": 0,
+          "transactionForm": 1
+        },
+        "windowListeners": {
+          "popstate": 1,
+          "storage": 1
+        },
+        "pendingTimers": 0,
+        "intervals": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "login: no page errors or external requests",
+      "input": "whole scenario",
+      "expected": {
+        "pageErrors": [],
+        "externalRequests": []
+      },
+      "actual": {
+        "pageErrors": [],
+        "externalRequests": []
+      },
+      "passed": true
+    },
+    {
+      "name": "login: the only console error is the missing font stylesheet",
+      "input": "whole scenario",
+      "expected": [
+        "/assets/fontawesome/css/all.min.css"
+      ],
+      "actual": [
+        "/assets/fontawesome/css/all.min.css"
+      ],
+      "passed": true
+    },
+    {
+      "name": "one register submit creates one account and one route change",
+      "input": "submit register for \"newuser\" once",
+      "expected": {
+        "createAccount": 1,
+        "getAccount": 1,
+        "navigate": 1,
+        "updateRoute": 1,
+        "historyEntriesAdded": 1,
+        "accounts": [
+          "tester",
+          "newuser"
+        ]
+      },
+      "actual": {
+        "createAccount": 1,
+        "navigate": 1,
+        "updateRoute": 1,
+        "getAccount": 1,
+        "historyEntriesAdded": 1,
+        "accounts": [
+          "tester",
+          "newuser"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "register: no page errors or external requests",
+      "input": "whole scenario",
+      "expected": {
+        "pageErrors": [],
+        "externalRequests": []
+      },
+      "actual": {
+        "pageErrors": [],
+        "externalRequests": []
+      },
+      "passed": true
+    },
+    {
+      "name": "register: the only console error is the missing font stylesheet",
+      "input": "whole scenario",
+      "expected": [
+        "/assets/fontawesome/css/all.min.css"
+      ],
+      "actual": [
+        "/assets/fontawesome/css/all.min.css"
+      ],
+      "passed": true
+    },
+    {
+      "name": "round 1: login renders the dashboard once",
+      "input": "login",
+      "expected": {
+        "path": "/dashboard",
+        "appChildren": 2,
+        "nodes": {
+          "loginForm": 0,
+          "loginTitle": 0,
+          "loginHeading": 0,
+          "registerForm": 0,
+          "balance": 1,
+          "transactionDialog": 1
+        },
+        "submitListeners": {
+          "loginForm": 0,
+          "registerForm": 0,
+          "transactionForm": 1
+        },
+        "windowListeners": {
+          "popstate": 1,
+          "storage": 1
+        },
+        "pendingTimers": 0,
+        "intervals": 0,
+        "navigate": 1,
+        "updateRoute": 1
+      },
+      "actual": {
+        "path": "/dashboard",
+        "appChildren": 2,
+        "nodes": {
+          "loginForm": 0,
+          "loginTitle": 0,
+          "loginHeading": 0,
+          "registerForm": 0,
+          "balance": 1,
+          "transactionDialog": 1
+        },
+        "submitListeners": {
+          "loginForm": 0,
+          "registerForm": 0,
+          "transactionForm": 1
+        },
+        "windowListeners": {
+          "popstate": 1,
+          "storage": 1
+        },
+        "pendingTimers": 0,
+        "intervals": 0,
+        "navigate": 1,
+        "updateRoute": 1
+      },
+      "passed": true
+    },
+    {
+      "name": "round 1: Back renders the login view once",
+      "input": "history.back()",
+      "expected": {
+        "path": "/login",
+        "appChildren": 1,
+        "nodes": {
+          "loginForm": 1,
+          "loginTitle": 1,
+          "loginHeading": 1,
+          "registerForm": 1,
+          "balance": 0,
+          "transactionDialog": 0
+        },
+        "submitListeners": {
+          "loginForm": 1,
+          "registerForm": 1,
+          "transactionForm": 0
+        },
+        "windowListeners": {
+          "popstate": 1,
+          "storage": 1
+        },
+        "pendingTimers": 0,
+        "intervals": 0,
+        "updateRoute": 1
+      },
+      "actual": {
+        "path": "/login",
+        "appChildren": 1,
+        "nodes": {
+          "loginForm": 1,
+          "loginTitle": 1,
+          "loginHeading": 1,
+          "registerForm": 1,
+          "balance": 0,
+          "transactionDialog": 0
+        },
+        "submitListeners": {
+          "loginForm": 1,
+          "registerForm": 1,
+          "transactionForm": 0
+        },
+        "windowListeners": {
+          "popstate": 1,
+          "storage": 1
+        },
+        "pendingTimers": 0,
+        "intervals": 0,
+        "updateRoute": 1
+      },
+      "passed": true
+    },
+    {
+      "name": "round 1: Forward renders the dashboard once",
+      "input": "history.forward()",
+      "expected": {
+        "path": "/dashboard",
+        "appChildren": 2,
+        "nodes": {
+          "loginForm": 0,
+          "loginTitle": 0,
+          "loginHeading": 0,
+          "registerForm": 0,
+          "balance": 1,
+          "transactionDialog": 1
+        },
+        "submitListeners": {
+          "loginForm": 0,
+          "registerForm": 0,
+          "transactionForm": 1
+        },
+        "windowListeners": {
+          "popstate": 1,
+          "storage": 1
+        },
+        "pendingTimers": 0,
+        "intervals": 0,
+        "updateRoute": 1
+      },
+      "actual": {
+        "path": "/dashboard",
+        "appChildren": 2,
+        "nodes": {
+          "loginForm": 0,
+          "loginTitle": 0,
+          "loginHeading": 0,
+          "registerForm": 0,
+          "balance": 1,
+          "transactionDialog": 1
+        },
+        "submitListeners": {
+          "loginForm": 0,
+          "registerForm": 0,
+          "transactionForm": 1
+        },
+        "windowListeners": {
+          "popstate": 1,
+          "storage": 1
+        },
+        "pendingTimers": 0,
+        "intervals": 0,
+        "updateRoute": 1
+      },
+      "passed": true
+    },
+    {
+      "name": "round 1: Logout renders the login view once",
+      "input": "click Logout",
+      "expected": {
+        "path": "/login",
+        "appChildren": 1,
+        "nodes": {
+          "loginForm": 1,
+          "loginTitle": 1,
+          "loginHeading": 1,
+          "registerForm": 1,
+          "balance": 0,
+          "transactionDialog": 0
+        },
+        "submitListeners": {
+          "loginForm": 1,
+          "registerForm": 1,
+          "transactionForm": 0
+        },
+        "windowListeners": {
+          "popstate": 1,
+          "storage": 1
+        },
+        "pendingTimers": 0,
+        "intervals": 0,
+        "navigate": 1,
+        "updateRoute": 1,
+        "historyEntriesAdded": 1
+      },
+      "actual": {
+        "path": "/login",
+        "appChildren": 1,
+        "nodes": {
+          "loginForm": 1,
+          "loginTitle": 1,
+          "loginHeading": 1,
+          "registerForm": 1,
+          "balance": 0,
+          "transactionDialog": 0
+        },
+        "submitListeners": {
+          "loginForm": 1,
+          "registerForm": 1,
+          "transactionForm": 0
+        },
+        "windowListeners": {
+          "popstate": 1,
+          "storage": 1
+        },
+        "pendingTimers": 0,
+        "intervals": 0,
+        "navigate": 1,
+        "updateRoute": 1,
+        "historyEntriesAdded": 1
+      },
+      "passed": true
+    },
+    {
+      "name": "round 2: login renders the dashboard once",
+      "input": "login",
+      "expected": {
+        "path": "/dashboard",
+        "appChildren": 2,
+        "nodes": {
+          "loginForm": 0,
+          "loginTitle": 0,
+          "loginHeading": 0,
+          "registerForm": 0,
+          "balance": 1,
+          "transactionDialog": 1
+        },
+        "submitListeners": {
+          "loginForm": 0,
+          "registerForm": 0,
+          "transactionForm": 1
+        },
+        "windowListeners": {
+          "popstate": 1,
+          "storage": 1
+        },
+        "pendingTimers": 0,
+        "intervals": 0,
+        "navigate": 1,
+        "updateRoute": 1
+      },
+      "actual": {
+        "path": "/dashboard",
+        "appChildren": 2,
+        "nodes": {
+          "loginForm": 0,
+          "loginTitle": 0,
+          "loginHeading": 0,
+          "registerForm": 0,
+          "balance": 1,
+          "transactionDialog": 1
+        },
+        "submitListeners": {
+          "loginForm": 0,
+          "registerForm": 0,
+          "transactionForm": 1
+        },
+        "windowListeners": {
+          "popstate": 1,
+          "storage": 1
+        },
+        "pendingTimers": 0,
+        "intervals": 0,
+        "navigate": 1,
+        "updateRoute": 1
+      },
+      "passed": true
+    },
+    {
+      "name": "round 2: Back renders the login view once",
+      "input": "history.back()",
+      "expected": {
+        "path": "/login",
+        "appChildren": 1,
+        "nodes": {
+          "loginForm": 1,
+          "loginTitle": 1,
+          "loginHeading": 1,
+          "registerForm": 1,
+          "balance": 0,
+          "transactionDialog": 0
+        },
+        "submitListeners": {
+          "loginForm": 1,
+          "registerForm": 1,
+          "transactionForm": 0
+        },
+        "windowListeners": {
+          "popstate": 1,
+          "storage": 1
+        },
+        "pendingTimers": 0,
+        "intervals": 0,
+        "updateRoute": 1
+      },
+      "actual": {
+        "path": "/login",
+        "appChildren": 1,
+        "nodes": {
+          "loginForm": 1,
+          "loginTitle": 1,
+          "loginHeading": 1,
+          "registerForm": 1,
+          "balance": 0,
+          "transactionDialog": 0
+        },
+        "submitListeners": {
+          "loginForm": 1,
+          "registerForm": 1,
+          "transactionForm": 0
+        },
+        "windowListeners": {
+          "popstate": 1,
+          "storage": 1
+        },
+        "pendingTimers": 0,
+        "intervals": 0,
+        "updateRoute": 1
+      },
+      "passed": true
+    },
+    {
+      "name": "round 2: Forward renders the dashboard once",
+      "input": "history.forward()",
+      "expected": {
+        "path": "/dashboard",
+        "appChildren": 2,
+        "nodes": {
+          "loginForm": 0,
+          "loginTitle": 0,
+          "loginHeading": 0,
+          "registerForm": 0,
+          "balance": 1,
+          "transactionDialog": 1
+        },
+        "submitListeners": {
+          "loginForm": 0,
+          "registerForm": 0,
+          "transactionForm": 1
+        },
+        "windowListeners": {
+          "popstate": 1,
+          "storage": 1
+        },
+        "pendingTimers": 0,
+        "intervals": 0,
+        "updateRoute": 1
+      },
+      "actual": {
+        "path": "/dashboard",
+        "appChildren": 2,
+        "nodes": {
+          "loginForm": 0,
+          "loginTitle": 0,
+          "loginHeading": 0,
+          "registerForm": 0,
+          "balance": 1,
+          "transactionDialog": 1
+        },
+        "submitListeners": {
+          "loginForm": 0,
+          "registerForm": 0,
+          "transactionForm": 1
+        },
+        "windowListeners": {
+          "popstate": 1,
+          "storage": 1
+        },
+        "pendingTimers": 0,
+        "intervals": 0,
+        "updateRoute": 1
+      },
+      "passed": true
+    },
+    {
+      "name": "round 2: Logout renders the login view once",
+      "input": "click Logout",
+      "expected": {
+        "path": "/login",
+        "appChildren": 1,
+        "nodes": {
+          "loginForm": 1,
+          "loginTitle": 1,
+          "loginHeading": 1,
+          "registerForm": 1,
+          "balance": 0,
+          "transactionDialog": 0
+        },
+        "submitListeners": {
+          "loginForm": 1,
+          "registerForm": 1,
+          "transactionForm": 0
+        },
+        "windowListeners": {
+          "popstate": 1,
+          "storage": 1
+        },
+        "pendingTimers": 0,
+        "intervals": 0,
+        "navigate": 1,
+        "updateRoute": 1,
+        "historyEntriesAdded": 1
+      },
+      "actual": {
+        "path": "/login",
+        "appChildren": 1,
+        "nodes": {
+          "loginForm": 1,
+          "loginTitle": 1,
+          "loginHeading": 1,
+          "registerForm": 1,
+          "balance": 0,
+          "transactionDialog": 0
+        },
+        "submitListeners": {
+          "loginForm": 1,
+          "registerForm": 1,
+          "transactionForm": 0
+        },
+        "windowListeners": {
+          "popstate": 1,
+          "storage": 1
+        },
+        "pendingTimers": 0,
+        "intervals": 0,
+        "navigate": 1,
+        "updateRoute": 1,
+        "historyEntriesAdded": 1
+      },
+      "passed": true
+    },
+    {
+      "name": "route links: no page errors or external requests",
+      "input": "whole scenario",
+      "expected": {
+        "pageErrors": [],
+        "externalRequests": []
+      },
+      "actual": {
+        "pageErrors": [],
+        "externalRequests": []
+      },
+      "passed": true
+    },
+    {
+      "name": "route links: the only console error is the missing font stylesheet",
+      "input": "whole scenario",
+      "expected": [
+        "/assets/fontawesome/css/all.min.css"
+      ],
+      "actual": [
+        "/assets/fontawesome/css/all.min.css"
+      ],
+      "passed": true
+    },
+    {
+      "name": "opening an unknown URL ends on the login view",
+      "input": "GET /missing",
+      "expected": {
+        "path": "/login",
+        "title": "Login",
+        "appChildren": 1,
+        "nodes": {
+          "loginForm": 1,
+          "loginTitle": 1,
+          "loginHeading": 1,
+          "registerForm": 1,
+          "balance": 0,
+          "transactionDialog": 0
+        },
+        "submitListeners": {
+          "loginForm": 1,
+          "registerForm": 1,
+          "transactionForm": 0
+        },
+        "windowListeners": {
+          "popstate": 1,
+          "storage": 1
+        },
+        "pendingTimers": 0,
+        "intervals": 0
+      },
+      "actual": {
+        "path": "/login",
+        "title": "Login",
+        "appChildren": 1,
+        "nodes": {
+          "loginForm": 1,
+          "loginTitle": 1,
+          "loginHeading": 1,
+          "registerForm": 1,
+          "balance": 0,
+          "transactionDialog": 0
+        },
+        "submitListeners": {
+          "loginForm": 1,
+          "registerForm": 1,
+          "transactionForm": 0
+        },
+        "windowListeners": {
+          "popstate": 1,
+          "storage": 1
+        },
+        "pendingTimers": 0,
+        "intervals": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "navigating to an unknown route redirects to login once",
+      "input": "navigate(\"/missing\") while signed out",
+      "expected": {
+        "path": "/login",
+        "title": "Login",
+        "appChildren": 1,
+        "nodes": {
+          "loginForm": 1,
+          "loginTitle": 1,
+          "loginHeading": 1,
+          "registerForm": 1,
+          "balance": 0,
+          "transactionDialog": 0
+        },
+        "submitListeners": {
+          "loginForm": 1,
+          "registerForm": 1,
+          "transactionForm": 0
+        },
+        "windowListeners": {
+          "popstate": 1,
+          "storage": 1
+        },
+        "pendingTimers": 0,
+        "intervals": 0,
+        "navigate": 2,
+        "updateRoute": 2,
+        "historyEntriesAdded": 2
+      },
+      "actual": {
+        "path": "/login",
+        "title": "Login",
+        "appChildren": 1,
+        "nodes": {
+          "loginForm": 1,
+          "loginTitle": 1,
+          "loginHeading": 1,
+          "registerForm": 1,
+          "balance": 0,
+          "transactionDialog": 0
+        },
+        "submitListeners": {
+          "loginForm": 1,
+          "registerForm": 1,
+          "transactionForm": 0
+        },
+        "windowListeners": {
+          "popstate": 1,
+          "storage": 1
+        },
+        "pendingTimers": 0,
+        "intervals": 0,
+        "navigate": 2,
+        "updateRoute": 2,
+        "historyEntriesAdded": 2
+      },
+      "passed": true
+    },
+    {
+      "name": "not found, signed out: no page errors or external requests",
+      "input": "whole scenario",
+      "expected": {
+        "pageErrors": [],
+        "externalRequests": []
+      },
+      "actual": {
+        "pageErrors": [],
+        "externalRequests": []
+      },
+      "passed": true
+    },
+    {
+      "name": "not found, signed out: the only console error is the missing font stylesheet",
+      "input": "whole scenario",
+      "expected": [
+        "/assets/fontawesome/css/all.min.css"
+      ],
+      "actual": [
+        "/assets/fontawesome/css/all.min.css"
+      ],
+      "passed": true
+    },
+    {
+      "name": "an unknown route falls back to the dashboard once",
+      "input": "navigate(\"/missing\") while signed in",
+      "expected": {
+        "path": "/missing",
+        "title": "My Account",
+        "appChildren": 2,
+        "nodes": {
+          "loginForm": 0,
+          "loginTitle": 0,
+          "loginHeading": 0,
+          "registerForm": 0,
+          "balance": 1,
+          "transactionDialog": 1
+        },
+        "submitListeners": {
+          "loginForm": 0,
+          "registerForm": 0,
+          "transactionForm": 1
+        },
+        "windowListeners": {
+          "popstate": 1,
+          "storage": 1
+        },
+        "pendingTimers": 0,
+        "intervals": 0,
+        "getAccount": 1,
+        "navigate": 1,
+        "updateRoute": 1
+      },
+      "actual": {
+        "path": "/missing",
+        "title": "My Account",
+        "appChildren": 2,
+        "nodes": {
+          "loginForm": 0,
+          "loginTitle": 0,
+          "loginHeading": 0,
+          "registerForm": 0,
+          "balance": 1,
+          "transactionDialog": 1
+        },
+        "submitListeners": {
+          "loginForm": 0,
+          "registerForm": 0,
+          "transactionForm": 1
+        },
+        "windowListeners": {
+          "popstate": 1,
+          "storage": 1
+        },
+        "pendingTimers": 0,
+        "intervals": 0,
+        "navigate": 1,
+        "updateRoute": 1,
+        "getAccount": 1
+      },
+      "passed": true
+    },
+    {
+      "name": "not found, signed in: no page errors or external requests",
+      "input": "whole scenario",
+      "expected": {
+        "pageErrors": [],
+        "externalRequests": []
+      },
+      "actual": {
+        "pageErrors": [],
+        "externalRequests": []
+      },
+      "passed": true
+    },
+    {
+      "name": "not found, signed in: the only console error is the missing font stylesheet",
+      "input": "whole scenario",
+      "expected": [
+        "/assets/fontawesome/css/all.min.css"
+      ],
+      "actual": [
+        "/assets/fontawesome/css/all.min.css"
+      ],
+      "passed": true
+    }
+  ],
+  "failure": null
+}
