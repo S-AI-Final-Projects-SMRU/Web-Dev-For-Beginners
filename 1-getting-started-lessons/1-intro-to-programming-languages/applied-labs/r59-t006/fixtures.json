@@ -1,0 +1,42 @@
+{
+  "add_2_3": {
+    "request": {"tool": "add", "args": {"a": 2, "b": 3}},
+    "expected": {"ok": true, "tool": "add", "result": 5}
+  },
+  "multiply_2_3": {
+    "request": {"tool": "multiply", "args": {"a": 2, "b": 3}},
+    "expected": {"ok": true, "tool": "multiply", "result": 6}
+  },
+  "boundary_zero_and_negative": {
+    "request": {"tool": "multiply", "args": {"a": 0, "b": -4}},
+    "expected": {"ok": true, "tool": "multiply", "result": 0}
+  },
+  "boundary_decimal": {
+    "request": {"tool": "add", "args": {"a": 1.5, "b": 2}},
+    "expected": {"ok": true, "tool": "add", "result": 3.5}
+  },
+  "unknown_tool": {
+    "request": {"tool": "divide", "args": {"a": 2, "b": 3}},
+    "expected": {"ok": false, "error": {"code": "unknown_tool", "message": "tool 'divide' is not allowed"}}
+  },
+  "string_a": {
+    "request": {"tool": "add", "args": {"a": "2", "b": 3}},
+    "expected": {"ok": false, "error": {"code": "invalid_arguments", "message": "'a' must be a finite number"}}
+  },
+  "boolean_a": {
+    "request": {"tool": "add", "args": {"a": true, "b": 3}},
+    "expected": {"ok": false, "error": {"code": "invalid_arguments", "message": "'a' must be a finite number"}}
+  },
+  "missing_b": {
+    "request": {"tool": "add", "args": {"a": 2}},
+    "expected": {"ok": false, "error": {"code": "invalid_arguments", "message": "args must have exactly \"a\" and \"b\""}}
+  },
+  "unknown_tool_with_bad_args": {
+    "request": {"tool": "Add", "args": {"a": "x"}},
+    "expected": {"ok": false, "error": {"code": "unknown_tool", "message": "tool 'Add' is not allowed"}}
+  },
+  "not_json": {
+    "request_text": "add(2, 3)",
+    "expected": {"ok": false, "error": {"code": "invalid_request", "message": "request is not valid JSON text"}}
+  }
+}
