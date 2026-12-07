@@ -51,3 +51,10 @@ Command executed: `node tests/course/r59-t001.mjs` (full JSON output in [`result
 | `pointer_cancel_cleanup` | `pointerdown` then `pointercancel` on `#plant3` | Clears handlers and resets drag state | `moveNull: true`, `upNull: true`, `cancelNull: true`, `dataDragging: "false"` | PASS |
 | `pointer_window_blur_cleanup` | `pointerdown` on `#plant4` then `window` `blur` | Clears handlers and resets drag state | `moveNull: true`, `upNull: true`, `cancelNull: true`, `dataDragging: "false"` | PASS |
 | Page & Console Errors | Full run | `0` `pageerror`s, `0` non-CDN console errors | `pageErrors: []`, `consoleErrors: []` | PASS |
+
+## Changes after review
+
+- **Clean install:** the check failed with "Cannot find package 'playwright'" because nothing declared it, and the root `npm ci` failed with `EINTEGRITY`. `main`'s lockfile gave `got@11.8.5` the integrity hash of `got@9.6.0`. The lockfile now has the registry's hash for 11.8.5, an `overrides` entry keeps `got` at 11.8.5, and Playwright 1.65.2 is a dev dependency in the root `package.json`. These `package.json` and `package-lock.json` changes are byte-identical to those in R59-T003 and R59-T004, so the PRs merge without conflicts. If Playwright is missing, the check prints the install steps and exits 1.
+- **README:** `3-terrarium/solution/README.md` now explains how to start the page and run the check, and lists the keyboard controls.
+- **Screen reader instructions:** every plant has `aria-describedby="plant-instructions"`, which points to one visually hidden paragraph listing the controls. The new check `plant_keyboard_instructions` asserts this.
+- **Re-run from a clean copy:** 13/13 checks pass. See [clean-install-run.txt](./clean-install-run.txt) and [results.json](./results.json).

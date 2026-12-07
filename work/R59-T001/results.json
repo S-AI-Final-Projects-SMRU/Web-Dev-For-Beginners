@@ -7,7 +7,7 @@
     "chromium": "159.0.8154.6",
     "os": "darwin arm64"
   },
-  "checksPassed": 12,
+  "checksPassed": 13,
   "checks": [
     {
       "name": "source_anchors_and_tabindex",
@@ -71,6 +71,30 @@
       "input": "Sequential Tab key presses across page",
       "expected": 14,
       "actual": 14,
+      "passed": true
+    },
+    {
+      "name": "plant_keyboard_instructions",
+      "input": "Read aria-describedby of all .plant controls",
+      "expected": {
+        "plants": 14,
+        "describedByIds": [
+          "plant-instructions"
+        ],
+        "visuallyHidden": true
+      },
+      "actual": {
+        "plants": 14,
+        "describedByIds": [
+          "plant-instructions"
+        ],
+        "text": "Press Enter or Space to pick up or drop a plant. Use the arrow keys to move it, and hold Shift for bigger steps. Press Escape to cancel the move.",
+        "visuallyHidden": true,
+        "labels": [
+          "Plant 1",
+          "Plant 2"
+        ]
+      },
       "passed": true
     },
     {
