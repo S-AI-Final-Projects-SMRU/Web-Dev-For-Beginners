@@ -3,7 +3,7 @@
 import fs from 'node:fs/promises';
 import http from 'node:http';
 import path from 'node:path';
-import { chromium } from '../../tests/course/node_modules/playwright/index.mjs';
+import { chromium } from 'playwright';
 
 const root = path.resolve(import.meta.dirname, '../..');
 const dir = path.join(root, '7-bank-project/solution');

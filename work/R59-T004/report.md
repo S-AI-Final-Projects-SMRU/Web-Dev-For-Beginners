@@ -43,4 +43,10 @@ The check covers: first and second initialization (reload), three repeated `upda
 - The test seeds one account in `localStorage` for login scenarios.
 - **Not fixed (out of scope):** with empty storage, `getAccounts()` returns `null` instead of `[]` (`JSON.parse("null")` is valid), so the first register throws `Cannot read properties of null (reading 'find')`. The check avoids it by seeding accounts.
 - **Observed, not changed:** there is no separate not-found view. An unknown route renders the dashboard, which redirects signed-out visitors to `/login`; a signed-in user stays on the dashboard at the unknown URL.
-- Playwright is locked in `tests/course/package.json`, as in R59-T003.
+- Playwright 1.65.2 is locked in the root `package.json` and `package-lock.json`, so `node tests/course/r59-t004.mjs` resolves it from the repository root.
+
+## Clean-install fix (after review)
+
+The first automated check failed before the test ran: `npm ci` stopped with `EINTEGRITY` on `got@11.8.5`, so Playwright was never installed. The cause was in `main`'s `package-lock.json`. In 2025 its version was changed from 9.6.0 to 11.8.5, but the integrity hash stayed the one for 9.6.0. The lockfile now has the registry's hash for 11.8.5, taken from `npm view got@11.8.5 dist.integrity`. An `overrides` entry keeps npm from moving `got` back to 9.6.0, and `npm audit signatures` verifies every package.
+
+Re-run from a clean copy of the branch ([clean-install-run.txt](./clean-install-run.txt)): `npm ci`, `npx playwright install chromium`, then `node tests/course/r59-t004.mjs`, which passes 31/31.

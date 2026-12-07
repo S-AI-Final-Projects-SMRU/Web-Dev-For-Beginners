@@ -4,7 +4,7 @@
 import fs from 'node:fs/promises';
 import http from 'node:http';
 import path from 'node:path';
-import { chromium } from '../../tests/course/node_modules/playwright/index.mjs';
+import { chromium } from 'playwright';
 
 const dir = process.env.R59_T004_APP_DIR ?? path.resolve(import.meta.dirname, '../../7-bank-project/solution');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml' };
