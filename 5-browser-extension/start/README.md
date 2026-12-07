@@ -28,14 +28,14 @@ Once the API key and region is input into the extension interface, the colored d
 
 ## Browser check: missing header image
 
-[`tests/course/r59-t003.mjs`](../../tests/course/r59-t003.mjs) serves `dist/` from a temporary local server and opens the popup page as a plain web page, without extension APIs. It checks that a missing header image leaves its alt text, "plants and people", in place and that the image returns after a reload.
+[`tests/course/r59-t003.mjs`](../../tests/course/r59-t003.mjs) serves `dist/` from a temporary local server and opens the popup page as a plain web page, without extension APIs. It checks that a missing header image leaves its alt text, "plants and people", in place with a contrast ratio of at least 4.5:1 (WCAG AA) and that the image returns after a reload.
 
-From the repository root:
+From the repository root. Playwright is a dev dependency in the root `package.json`, so `npm ci` installs it; if it is missing, the check prints these steps:
 
 ```
-npm ci --prefix tests/course
-npm exec --prefix tests/course -- playwright install chromium
+npm ci
+npx playwright install chromium
 node tests/course/r59-t003.mjs
 ```
 
-A passing run ends with `PASS: 10/10 checks`. This check does not load the extension into Edge or Chrome, so it does not verify the toolbar popup or the manifest.
+A passing run ends with `PASS: 12/12 checks`. This check does not load the extension into Edge or Chrome, so it does not verify the toolbar popup or the manifest.
