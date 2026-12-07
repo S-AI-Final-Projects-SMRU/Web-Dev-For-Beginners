@@ -4,6 +4,31 @@ A small drag and drop code-meditation. With a little HTML, JS and CSS, you can b
 
 ![my terrarium](../images/screenshot_gray.png)
 
+## Run and test
+
+**Start the page:** open `index.html` in a browser, or serve this folder with any local server, for example `npx lite-server .` or the VS Code Live Server extension.
+
+**Move plants with the keyboard:**
+
+| Key | Action |
+| --- | --- |
+| Tab | Move focus to the next plant |
+| Enter or Space | Pick up or drop the focused plant |
+| Arrow keys | Move the picked-up plant (hold Shift for bigger steps) |
+| Escape | Cancel the move and put the plant back |
+
+Screen readers announce these instructions when a plant gets focus.
+
+**Run the browser check** from the repository root. Playwright is a dev dependency in the root `package.json`, so `npm ci` installs it; if it is missing, the check prints these steps:
+
+```bash
+npm ci
+npx playwright install chromium
+node tests/course/r59-t001.mjs
+```
+
+[`tests/course/r59-t001.mjs`](../../tests/course/r59-t001.mjs) serves the repository from a temporary local server and drives this page in Chromium. A passing run prints `"status": "PASS"` with 13 checks and exits 0; any failed assertion exits 1.
+
 ## Credits
 
 Written with ♥️  by [Jen Looper](https://www.twitter.com/jenlooper)
