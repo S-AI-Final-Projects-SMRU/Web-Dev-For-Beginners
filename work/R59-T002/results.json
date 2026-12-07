@@ -51,9 +51,9 @@
       "expected": {
         "ok": true,
         "order": [
-          "C",
+          "A",
           "B",
-          "A"
+          "C"
         ]
       },
       "actual": {
