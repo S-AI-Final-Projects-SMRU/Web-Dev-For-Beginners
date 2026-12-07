@@ -4,9 +4,17 @@ import http from 'node:http';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright';
 
 const require = createRequire(import.meta.url);
+
+// Playwright comes from the root package.json. Print the setup steps instead of a bare import error.
+let chromium;
+try {
+	({ chromium } = await import('playwright'));
+} catch {
+	console.error('Playwright is not installed. From the repository root, run:\n  npm ci\n  npx playwright install chromium');
+	process.exit(1);
+}
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -181,6 +189,34 @@ async function run() {
 			'Tab traversal must reach all 14 plants in DOM order'
 		);
 		recordCheck('tab_traversal_all_plants', 'Sequential Tab key presses across page', 14, visitedPlantIds.length);
+
+		// Screen reader hint: every plant is described by one visually hidden instruction text
+		const instructions = await page.evaluate(() => {
+			const plants = Array.from(document.querySelectorAll('.plant'));
+			const ids = new Set(plants.map((p) => p.getAttribute('aria-describedby')));
+			const hint = document.getElementById([...ids][0] || '');
+			const rect = hint ? hint.getBoundingClientRect() : null;
+			return {
+				plants: plants.length,
+				describedByIds: [...ids],
+				text: hint ? hint.textContent.trim() : null,
+				visuallyHidden: Boolean(rect && rect.width <= 1 && rect.height <= 1),
+				labels: plants.slice(0, 2).map((p) => p.getAttribute('aria-label')),
+			};
+		});
+		assert.equal(instructions.plants, 14);
+		assert.deepEqual(instructions.describedByIds, ['plant-instructions'], 'All plants must share one description');
+		assert.match(instructions.text, /Enter or Space/);
+		assert.match(instructions.text, /arrow keys/);
+		assert.match(instructions.text, /Shift/);
+		assert.match(instructions.text, /Escape/);
+		assert.equal(instructions.visuallyHidden, true, 'Instructions must be hidden visually but kept for screen readers');
+		recordCheck(
+			'plant_keyboard_instructions',
+			'Read aria-describedby of all .plant controls',
+			{ plants: 14, describedByIds: ['plant-instructions'], visuallyHidden: true },
+			instructions
+		);
 
 		// 3. Verify keyboard activation, position updates, drop, cancel (Escape), and blur cleanup on #plant1
 		await page.locator('#plant1').focus();
