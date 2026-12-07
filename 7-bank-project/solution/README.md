@@ -16,11 +16,11 @@ Any web server can be used to run the app, but since you should have [Node.js](h
 
 [`tests/course/r59-t004.mjs`](../../tests/course/r59-t004.mjs) serves this folder from a temporary local server (extensionless paths fall back to `index.html`, like `lite-server`) and drives the app in Chromium. It initializes and re-renders the routes more than once and checks that each action runs once: one login or register submit, Back, Forward, Logout and an unknown route each cause a single route change, with one copy of each node and submit listener, no pending timers and no intervals.
 
-From the repository root:
+From the repository root. Playwright is a dev dependency in the root `package.json`, so `npm ci` installs it where the check imports it from:
 
 ```
-npm ci --prefix tests/course
-npm exec --prefix tests/course -- playwright install chromium
+npm ci
+npx playwright install chromium
 node tests/course/r59-t004.mjs
 ```
 
