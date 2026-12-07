@@ -21,8 +21,9 @@ The target behavior was already correct, so no HTML, script or style was changed
 
 | Run | Result |
 | --- | --- |
-| Check, light and dark ([results.json](./results.json): inputs, expected, actual, versions) | 10/10 pass, exit 0 |
+| Check, light and dark ([results.json](./results.json): inputs, expected, actual, versions) | 12/12 pass, exit 0 |
 | `R59_T003_FORCE_FAIL=1` (wrong expected alt text) | fails, exit 1 |
+| `R59_T003_LOW_CONTRAST=1` (alt text in the page's faint grey) | contrast check fails, exit 1 |
 
 The "changed behavior" is the same as the baseline.
 
@@ -31,4 +32,10 @@ The "changed behavior" is the same as the baseline.
 - The page is served over HTTP as a plain web page; the extension is not loaded into a browser, so the toolbar popup and manifest are not verified.
 - The page calls no extension API, so nothing was stubbed. No real-device results.
 - The 404 console message comes from the deliberate fixture and is the only console error allowed.
-- Playwright is locked in `tests/course/package.json`. Adding it to the root manifest failed with an `EINTEGRITY` error on an existing dependency (`got@11.8.5`).
+- Playwright 1.65.2 is locked in the root `package.json` and `package-lock.json`.
+
+## Changes after review
+
+- **Clean install:** the root `npm ci` failed with `EINTEGRITY` because `main`'s lockfile gave `got@11.8.5` the integrity hash of `got@9.6.0`. The lockfile now has the registry's hash for 11.8.5, an `overrides` entry keeps `got` at 11.8.5, and Playwright moved from `tests/course/` to the root. These `package.json` and `package-lock.json` changes are byte-identical to R59-T004's. If Playwright is missing, the check prints the install steps and exits 1.
+- **Contrast:** the old check only confirmed that the alt text colour differs from the background. It now computes the WCAG contrast ratio against the first opaque background behind the image and requires at least 4.5:1. Measured: 21:1 in light mode, 16.51:1 in dark mode.
+- **Re-run from a clean copy:** see [clean-install-run.txt](./clean-install-run.txt).

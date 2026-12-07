@@ -29,7 +29,6 @@
         "hasSize": true,
         "insidePopup": true,
         "aboveHeading": true,
-        "textDiffersFromBackground": true,
         "namedImages": 1
       },
       "actual": {
@@ -37,8 +36,23 @@
         "hasSize": true,
         "insidePopup": true,
         "aboveHeading": true,
-        "textDiffersFromBackground": true,
         "namedImages": 1
+      },
+      "passed": true
+    },
+    {
+      "name": "light: alt text contrast is at least 4.5:1",
+      "input": "header image answers 404",
+      "expected": {
+        "meetsMinimum": true
+      },
+      "actual": {
+        "meetsMinimum": true
+      },
+      "measured": {
+        "text": "rgb(0, 0, 0)",
+        "background": "rgb(255, 255, 255)",
+        "ratio": 21
       },
       "passed": true
     },
@@ -61,7 +75,6 @@
         "hasSize": true,
         "insidePopup": true,
         "aboveHeading": true,
-        "textDiffersFromBackground": true,
         "namedImages": 1
       },
       "actual": {
@@ -69,7 +82,6 @@
         "hasSize": true,
         "insidePopup": true,
         "aboveHeading": true,
-        "textDiffersFromBackground": true,
         "namedImages": 1
       },
       "passed": true
@@ -110,7 +122,6 @@
         "hasSize": true,
         "insidePopup": true,
         "aboveHeading": true,
-        "textDiffersFromBackground": true,
         "namedImages": 1
       },
       "actual": {
@@ -118,8 +129,23 @@
         "hasSize": true,
         "insidePopup": true,
         "aboveHeading": true,
-        "textDiffersFromBackground": true,
         "namedImages": 1
+      },
+      "passed": true
+    },
+    {
+      "name": "dark: alt text contrast is at least 4.5:1",
+      "input": "header image answers 404",
+      "expected": {
+        "meetsMinimum": true
+      },
+      "actual": {
+        "meetsMinimum": true
+      },
+      "measured": {
+        "text": "rgb(255, 255, 255)",
+        "background": "rgb(30, 31, 32)",
+        "ratio": 16.51
       },
       "passed": true
     },
@@ -142,7 +168,6 @@
         "hasSize": true,
         "insidePopup": true,
         "aboveHeading": true,
-        "textDiffersFromBackground": true,
         "namedImages": 1
       },
       "actual": {
@@ -150,7 +175,6 @@
         "hasSize": true,
         "insidePopup": true,
         "aboveHeading": true,
-        "textDiffersFromBackground": true,
         "namedImages": 1
       },
       "passed": true
