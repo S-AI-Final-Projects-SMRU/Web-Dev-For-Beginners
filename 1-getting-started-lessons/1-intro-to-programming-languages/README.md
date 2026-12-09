@@ -730,6 +730,41 @@ pie title "Developer Time Spent With Tools"
 
 ✅ **Food for thought**: Here's something interesting to ponder – how do you think the tools for building websites (development) might be different from tools for designing how they look (design)? It's like the difference between being an architect who designs a beautiful house and the contractor who actually builds it. Both are crucial, but they need different toolboxes! This kind of thinking will really help you see the bigger picture of how websites come to life.
 
+## Applied Lab: Typed Tool Dispatch (R59-T006)
+
+This optional lab is a **local simulation**. It is not a real AI tool system or MCP server: nothing is sent over a network, and no model is involved. It practises the [building blocks](#the-building-blocks-that-make-the-magic-happen) from this lesson: variables, statements and control flow decide which of two allowed tools may run.
+
+- Code: [example.py](applied-labs/r59-t006/example.py), with an extra [README](applied-labs/r59-t006/README.md)
+- Tests: [test_example.py](applied-labs/r59-t006/test_example.py)
+- Fixture: [fixtures.json](applied-labs/r59-t006/fixtures.json)
+- Prerequisite: Python 3 (standard library only)
+
+Run these from the repository root:
+
+```bash
+python3 1-getting-started-lessons/1-intro-to-programming-languages/applied-labs/r59-t006/example.py
+python3 -m unittest discover -s 1-getting-started-lessons/1-intro-to-programming-languages/applied-labs/r59-t006 -p "test_*.py"
+```
+
+Expected output of the first command:
+
+```text
+add_2_3: {"ok": true, "tool": "add", "result": 5}
+multiply_2_3: {"ok": true, "tool": "multiply", "result": 6}
+boundary_zero_and_negative: {"ok": true, "tool": "multiply", "result": 0}
+boundary_decimal: {"ok": true, "tool": "add", "result": 3.5}
+unknown_tool: {"ok": false, "error": {"code": "unknown_tool", "message": "tool 'divide' is not allowed"}}
+string_a: {"ok": false, "error": {"code": "invalid_arguments", "message": "'a' must be a finite number"}}
+boolean_a: {"ok": false, "error": {"code": "invalid_arguments", "message": "'a' must be a finite number"}}
+missing_b: {"ok": false, "error": {"code": "invalid_arguments", "message": "args must have exactly \"a\" and \"b\""}}
+unknown_tool_with_bad_args: {"ok": false, "error": {"code": "unknown_tool", "message": "tool 'Add' is not allowed"}}
+not_json: {"ok": false, "error": {"code": "invalid_request", "message": "request is not valid JSON text"}}
+```
+
+The test command reports 8 tests and `OK`.
+
+**Refactor:** `dispatch_baseline` does all the checking in one function. `dispatch` keeps the same contract but moves argument checking into one named function, `validate_arguments`. The tests prove that both versions give identical replies. A failed call never runs a tool, and `Add` does not fall back to `add`.
+
 ## GitHub Copilot Agent Challenge 🚀
 
 Use the Agent mode to complete the following challenge:

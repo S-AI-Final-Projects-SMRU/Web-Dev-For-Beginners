@@ -1,0 +1,21 @@
+$ python3 .../r59-t006/example.py
+add_2_3: {"ok": true, "tool": "add", "result": 5}
+multiply_2_3: {"ok": true, "tool": "multiply", "result": 6}
+boundary_zero_and_negative: {"ok": true, "tool": "multiply", "result": 0}
+boundary_decimal: {"ok": true, "tool": "add", "result": 3.5}
+unknown_tool: {"ok": false, "error": {"code": "unknown_tool", "message": "tool 'divide' is not allowed"}}
+string_a: {"ok": false, "error": {"code": "invalid_arguments", "message": "'a' must be a finite number"}}
+boolean_a: {"ok": false, "error": {"code": "invalid_arguments", "message": "'a' must be a finite number"}}
+missing_b: {"ok": false, "error": {"code": "invalid_arguments", "message": "args must have exactly \"a\" and \"b\""}}
+unknown_tool_with_bad_args: {"ok": false, "error": {"code": "unknown_tool", "message": "tool 'Add' is not allowed"}}
+not_json: {"ok": false, "error": {"code": "invalid_request", "message": "request is not valid JSON text"}}
+exit=0
+$ python3 -m unittest discover -s .../r59-t006 -p "test_*.py"
+Ran 8 tests in 0.001s
+
+OK
+exit=0
+$ python3 work/R59-T006/run_checks.py
+{"passed": true, "cases": 10, "unittest": {"exit_code": 0, "tests_run": 8}, "deliberate_wrong": {"exit_code": 1, "tests_run": 8}}
+exit=0
+python 3.15.2

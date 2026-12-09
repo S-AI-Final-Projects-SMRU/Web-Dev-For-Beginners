@@ -1,0 +1,264 @@
+{
+  "tool_versions": {
+    "python": "3.15.2",
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "os": "Darwin arm64"
+  },
+  "cases": [
+    {
+      "case": "add_2_3",
+      "input": "{\"tool\": \"add\", \"args\": {\"a\": 2, \"b\": 3}}",
+      "expected": {
+        "ok": true,
+        "tool": "add",
+        "result": 5
+      },
+      "actual": {
+        "ok": true,
+        "tool": "add",
+        "result": 5
+      },
+      "baseline_actual": {
+        "ok": true,
+        "tool": "add",
+        "result": 5
+      },
+      "passed": true,
+      "same_as_baseline": true
+    },
+    {
+      "case": "multiply_2_3",
+      "input": "{\"tool\": \"multiply\", \"args\": {\"a\": 2, \"b\": 3}}",
+      "expected": {
+        "ok": true,
+        "tool": "multiply",
+        "result": 6
+      },
+      "actual": {
+        "ok": true,
+        "tool": "multiply",
+        "result": 6
+      },
+      "baseline_actual": {
+        "ok": true,
+        "tool": "multiply",
+        "result": 6
+      },
+      "passed": true,
+      "same_as_baseline": true
+    },
+    {
+      "case": "boundary_zero_and_negative",
+      "input": "{\"tool\": \"multiply\", \"args\": {\"a\": 0, \"b\": -4}}",
+      "expected": {
+        "ok": true,
+        "tool": "multiply",
+        "result": 0
+      },
+      "actual": {
+        "ok": true,
+        "tool": "multiply",
+        "result": 0
+      },
+      "baseline_actual": {
+        "ok": true,
+        "tool": "multiply",
+        "result": 0
+      },
+      "passed": true,
+      "same_as_baseline": true
+    },
+    {
+      "case": "boundary_decimal",
+      "input": "{\"tool\": \"add\", \"args\": {\"a\": 1.5, \"b\": 2}}",
+      "expected": {
+        "ok": true,
+        "tool": "add",
+        "result": 3.5
+      },
+      "actual": {
+        "ok": true,
+        "tool": "add",
+        "result": 3.5
+      },
+      "baseline_actual": {
+        "ok": true,
+        "tool": "add",
+        "result": 3.5
+      },
+      "passed": true,
+      "same_as_baseline": true
+    },
+    {
+      "case": "unknown_tool",
+      "input": "{\"tool\": \"divide\", \"args\": {\"a\": 2, \"b\": 3}}",
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "unknown_tool",
+          "message": "tool 'divide' is not allowed"
+        }
+      },
+      "actual": {
+        "ok": false,
+        "error": {
+          "code": "unknown_tool",
+          "message": "tool 'divide' is not allowed"
+        }
+      },
+      "baseline_actual": {
+        "ok": false,
+        "error": {
+          "code": "unknown_tool",
+          "message": "tool 'divide' is not allowed"
+        }
+      },
+      "passed": true,
+      "same_as_baseline": true
+    },
+    {
+      "case": "string_a",
+      "input": "{\"tool\": \"add\", \"args\": {\"a\": \"2\", \"b\": 3}}",
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "invalid_arguments",
+          "message": "'a' must be a finite number"
+        }
+      },
+      "actual": {
+        "ok": false,
+        "error": {
+          "code": "invalid_arguments",
+          "message": "'a' must be a finite number"
+        }
+      },
+      "baseline_actual": {
+        "ok": false,
+        "error": {
+          "code": "invalid_arguments",
+          "message": "'a' must be a finite number"
+        }
+      },
+      "passed": true,
+      "same_as_baseline": true
+    },
+    {
+      "case": "boolean_a",
+      "input": "{\"tool\": \"add\", \"args\": {\"a\": true, \"b\": 3}}",
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "invalid_arguments",
+          "message": "'a' must be a finite number"
+        }
+      },
+      "actual": {
+        "ok": false,
+        "error": {
+          "code": "invalid_arguments",
+          "message": "'a' must be a finite number"
+        }
+      },
+      "baseline_actual": {
+        "ok": false,
+        "error": {
+          "code": "invalid_arguments",
+          "message": "'a' must be a finite number"
+        }
+      },
+      "passed": true,
+      "same_as_baseline": true
+    },
+    {
+      "case": "missing_b",
+      "input": "{\"tool\": \"add\", \"args\": {\"a\": 2}}",
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "invalid_arguments",
+          "message": "args must have exactly \"a\" and \"b\""
+        }
+      },
+      "actual": {
+        "ok": false,
+        "error": {
+          "code": "invalid_arguments",
+          "message": "args must have exactly \"a\" and \"b\""
+        }
+      },
+      "baseline_actual": {
+        "ok": false,
+        "error": {
+          "code": "invalid_arguments",
+          "message": "args must have exactly \"a\" and \"b\""
+        }
+      },
+      "passed": true,
+      "same_as_baseline": true
+    },
+    {
+      "case": "unknown_tool_with_bad_args",
+      "input": "{\"tool\": \"Add\", \"args\": {\"a\": \"x\"}}",
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "unknown_tool",
+          "message": "tool 'Add' is not allowed"
+        }
+      },
+      "actual": {
+        "ok": false,
+        "error": {
+          "code": "unknown_tool",
+          "message": "tool 'Add' is not allowed"
+        }
+      },
+      "baseline_actual": {
+        "ok": false,
+        "error": {
+          "code": "unknown_tool",
+          "message": "tool 'Add' is not allowed"
+        }
+      },
+      "passed": true,
+      "same_as_baseline": true
+    },
+    {
+      "case": "not_json",
+      "input": "add(2, 3)",
+      "expected": {
+        "ok": false,
+        "error": {
+          "code": "invalid_request",
+          "message": "request is not valid JSON text"
+        }
+      },
+      "actual": {
+        "ok": false,
+        "error": {
+          "code": "invalid_request",
+          "message": "request is not valid JSON text"
+        }
+      },
+      "baseline_actual": {
+        "ok": false,
+        "error": {
+          "code": "invalid_request",
+          "message": "request is not valid JSON text"
+        }
+      },
+      "passed": true,
+      "same_as_baseline": true
+    }
+  ],
+  "unittest": {
+    "exit_code": 0,
+    "tests_run": 8
+  },
+  "deliberate_wrong_expectation": {
+    "change": "add_2_3 expected result 5 -> 6",
+    "exit_code": 1,
+    "tests_run": 8
+  }
+}
