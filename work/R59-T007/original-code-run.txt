@@ -1,0 +1,16 @@
+$ node tests/course/r59-t007.mjs   # original app.js, before the fix
+FAIL: 8/9 checks
+one laser on the edge between two enemies scores once
++ actual - expected
+
+  {
++   enemies: 23,
+-   enemies: 24,
+    heroX: 317,
++   points: 200,
++   score: 'Points: 200'
+-   points: 100,
+-   score: 'Points: 100'
+  }
+
+exit code: 1
