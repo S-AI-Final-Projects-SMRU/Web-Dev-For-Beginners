@@ -1,0 +1,26 @@
+{
+  "smallest_valid": {
+    "plan": {"A": []},
+    "expected": {"ok": true, "order": ["A"]}
+  },
+  "boundary_empty_plan": {
+    "plan": {},
+    "expected": {"ok": true, "order": []}
+  },
+  "normal_chain": {
+    "plan": {"C": ["B"], "A": [], "B": ["A"]},
+    "expected": {"ok": true, "order": ["A", "B", "C"]}
+  },
+  "smallest_invalid_self_dependency": {
+    "plan": {"A": ["A"]},
+    "expected": {"ok": false, "error": "cycle", "cycle": ["A", "A"]}
+  },
+  "invalid_two_task_cycle": {
+    "plan": {"A": ["B"], "B": ["A"]},
+    "expected": {"ok": false, "error": "cycle", "cycle": ["A", "B", "A"]}
+  },
+  "invalid_unknown_dependency": {
+    "plan": {"A": [], "B": ["X"]},
+    "expected": {"ok": false, "error": "unknown_dependency", "missing": [{"task": "B", "dependency": "X"}]}
+  }
+}

@@ -1425,6 +1425,37 @@ Take this HTML and rewrite it to be as accessible as possible, given the strateg
 - Used button element for interactive elements
 - Structured footer content with proper landmarks
 
+## Applied Lab: Validate a Task Plan (R59-T002)
+
+This optional lab is a **local simulation**: it orders task IDs and runs no tasks. This lesson does not itself teach dependency graphs. The link is an analogy: like [keyboard focus order](#keyboard-navigation-and-focus-management), steps need a predictable sequence. The analogy stops there, because browsers do not compute focus order from a dependency graph, and passing these checks says nothing about whether a page is accessible.
+
+- Code: [example.py](applied-labs/r59-t002/example.py)
+- Tests: [test_example.py](applied-labs/r59-t002/test_example.py)
+- Fixture: [fixtures.json](applied-labs/r59-t002/fixtures.json)
+- Prerequisite: Python 3 (standard library only)
+
+Run these from the repository root:
+
+```bash
+python3 1-getting-started-lessons/3-accessibility/applied-labs/r59-t002/example.py
+python3 -m unittest discover -s 1-getting-started-lessons/3-accessibility/applied-labs/r59-t002 -p "test_*.py"
+```
+
+Expected output of the first command:
+
+```text
+smallest_valid: {"ok": true, "order": ["A"]}
+boundary_empty_plan: {"ok": true, "order": []}
+normal_chain: {"ok": true, "order": ["A", "B", "C"]}
+smallest_invalid_self_dependency: {"ok": false, "error": "cycle", "cycle": ["A", "A"]}
+invalid_two_task_cycle: {"ok": false, "error": "cycle", "cycle": ["A", "B", "A"]}
+invalid_unknown_dependency: {"ok": false, "error": "unknown_dependency", "missing": [{"task": "B", "dependency": "X"}]}
+```
+
+The test command reports 7 tests and `OK`.
+
+**Boundary decision:** one task with no dependencies (`{"A": []}`) is the smallest non-empty valid plan. Changing only its dependency list to `["A"]` makes it invalid: A cannot start until A has finished, so a self-dependency is a cycle of length one. An empty plan is valid, with an empty order, because it has no unmet dependency. Unknown dependencies are reported before cycles.
+
 ## Post-Lecture Quiz
 [Post-lecture quiz](https://ff-quizzes.netlify.app/web/en/)
 

@@ -1,0 +1,163 @@
+{
+  "tool_versions": {
+    "python": "3.15.2",
+    "git": "git version 2.54.0 (Apple Git-157)",
+    "os": "Darwin arm64"
+  },
+  "cases": [
+    {
+      "case": "smallest_valid",
+      "input": {
+        "A": []
+      },
+      "expected": {
+        "ok": true,
+        "order": [
+          "A"
+        ]
+      },
+      "actual": {
+        "ok": true,
+        "order": [
+          "A"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "boundary_empty_plan",
+      "input": {},
+      "expected": {
+        "ok": true,
+        "order": []
+      },
+      "actual": {
+        "ok": true,
+        "order": []
+      },
+      "passed": true
+    },
+    {
+      "case": "normal_chain",
+      "input": {
+        "C": [
+          "B"
+        ],
+        "A": [],
+        "B": [
+          "A"
+        ]
+      },
+      "expected": {
+        "ok": true,
+        "order": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "actual": {
+        "ok": true,
+        "order": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "smallest_invalid_self_dependency",
+      "input": {
+        "A": [
+          "A"
+        ]
+      },
+      "expected": {
+        "ok": false,
+        "error": "cycle",
+        "cycle": [
+          "A",
+          "A"
+        ]
+      },
+      "actual": {
+        "ok": false,
+        "error": "cycle",
+        "cycle": [
+          "A",
+          "A"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "invalid_two_task_cycle",
+      "input": {
+        "A": [
+          "B"
+        ],
+        "B": [
+          "A"
+        ]
+      },
+      "expected": {
+        "ok": false,
+        "error": "cycle",
+        "cycle": [
+          "A",
+          "B",
+          "A"
+        ]
+      },
+      "actual": {
+        "ok": false,
+        "error": "cycle",
+        "cycle": [
+          "A",
+          "B",
+          "A"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "case": "invalid_unknown_dependency",
+      "input": {
+        "A": [],
+        "B": [
+          "X"
+        ]
+      },
+      "expected": {
+        "ok": false,
+        "error": "unknown_dependency",
+        "missing": [
+          {
+            "task": "B",
+            "dependency": "X"
+          }
+        ]
+      },
+      "actual": {
+        "ok": false,
+        "error": "unknown_dependency",
+        "missing": [
+          {
+            "task": "B",
+            "dependency": "X"
+          }
+        ]
+      },
+      "passed": true
+    }
+  ],
+  "unittest": {
+    "exit_code": 0,
+    "tests_run": 7
+  },
+  "deliberate_wrong_expectation": {
+    "exit_code": 1,
+    "tests_run": 7
+  }
+}
