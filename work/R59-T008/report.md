@@ -51,3 +51,7 @@ For each scenario the check asserts:
 
 - The register handler is attached twice, which is why the error appears twice. R59-T004 (PR #14) covers that.
 - Where to document: the run and test section is in `7-bank-project/4-state-management/README.md`. R59-T004 already adds a section at the end of `solution/README.md`, so putting it there would make the two PRs conflict.
+
+## Clean copy
+
+A fresh clone of the branch, then `npm ci`, then the check: PASS 17/17, exit code 0 (`clean-install-run.txt`).
