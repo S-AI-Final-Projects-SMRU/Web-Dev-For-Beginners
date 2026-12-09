@@ -1,0 +1,13 @@
+$ R59_T008_FORCE_FAIL=1 node tests/course/r59-t008.mjs
+FAIL: 13/14 checks
+a typed description is shown as text on the dashboard
++ actual - expected
+
+  {
+    childElements: 0,
++   text: 'Savings <img src=x onerror="window.__xss=1">',
+-   text: 'Savings (deliberately wrong)',
+    visible: true
+  }
+
+exit code: 1
