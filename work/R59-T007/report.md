@@ -47,3 +47,7 @@ An earlier version of the test pressed ArrowUp as fast as possible. That moved t
 ## Out of scope
 
 The same laser loop is in `4-collision-detection` and `6-end-condition`. This task covers lesson 5 only, so those lessons are unchanged.
+
+## Clean copy
+
+A fresh clone of the branch, then `npm ci`, then the check: PASS 10/10, exit code 0 (`clean-install-run.txt`).
