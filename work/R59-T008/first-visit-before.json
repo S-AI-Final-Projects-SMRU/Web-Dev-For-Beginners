@@ -1,0 +1,10 @@
+{
+  "input": "fresh browser; register alex / INR / description with an <img onerror> string",
+  "accountsAfterLoad": "null",
+  "pathAfterRegister": "/login",
+  "accountsAfterRegister": "null",
+  "pageErrors": [
+    "Cannot read properties of null (reading 'find')",
+    "Cannot read properties of null (reading 'find')"
+  ]
+}

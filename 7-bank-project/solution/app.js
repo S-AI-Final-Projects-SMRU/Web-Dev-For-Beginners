@@ -70,7 +70,10 @@ function safeParse(json, fallback) {
 }
 
 function getAccounts() {
-  return safeParse(localStorage.getItem(accountsKey), []);
+  // On a first visit nothing is stored: getItem returns null and JSON.parse(null) is null, not [].
+  // Always return an array, so a new user can register and a stored "null" is repaired.
+  const accounts = safeParse(localStorage.getItem(accountsKey), []);
+  return Array.isArray(accounts) ? accounts : [];
 }
 
 function saveAccounts(accounts) {

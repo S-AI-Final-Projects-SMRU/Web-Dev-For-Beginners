@@ -1,0 +1,7 @@
+{
+  "input": "fresh browser; register alex / INR / description with an <img onerror> string",
+  "accountsAfterLoad": "[]",
+  "pathAfterRegister": "/dashboard",
+  "accountsAfterRegister": "[{\"user\":\"alex\",\"description\":\"Savings <img src=x onerror=\\\"window.__xss=1\\\">\",\"balance\":0,\"currency\":\"INR\",\"transactions\":[]}]",
+  "pageErrors": []
+}

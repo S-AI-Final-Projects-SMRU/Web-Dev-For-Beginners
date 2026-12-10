@@ -1,0 +1,275 @@
+{
+  "status": "PASS",
+  "page": "7-bank-project/solution/index.html",
+  "payload": "<img src=x onerror=\"window.__xss=1\">",
+  "toolVersions": {
+    "node": "v26.14.0",
+    "playwright": "1.65.2",
+    "chromium": "159.0.8154.6",
+    "os": "darwin arm64"
+  },
+  "checks": [
+    {
+      "name": "restored text is shown as text (first load)",
+      "input": "savedAccount in localStorage holding the HTML string",
+      "expected": {
+        "path": "/dashboard",
+        "description": {
+          "text": "Savings <img src=x onerror=\"window.__xss=1\">",
+          "childElements": 0,
+          "visible": true
+        },
+        "object": {
+          "text": "Rent <img src=x onerror=\"window.__xss=1\">",
+          "childElements": 0,
+          "visible": true
+        }
+      },
+      "actual": {
+        "path": "/dashboard",
+        "description": {
+          "text": "Savings <img src=x onerror=\"window.__xss=1\">",
+          "childElements": 0,
+          "visible": true
+        },
+        "object": {
+          "text": "Rent <img src=x onerror=\"window.__xss=1\">",
+          "childElements": 0,
+          "visible": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "restored text creates no element and runs no handler (first load)",
+      "input": "first load",
+      "expected": {
+        "injectedImages": [],
+        "imgWithSrcX": 0,
+        "handlerRan": false
+      },
+      "actual": {
+        "injectedImages": [],
+        "imgWithSrcX": 0,
+        "handlerRan": false
+      },
+      "passed": true
+    },
+    {
+      "name": "restored text is shown as text (reload)",
+      "input": "savedAccount in localStorage holding the HTML string",
+      "expected": {
+        "path": "/dashboard",
+        "description": {
+          "text": "Savings <img src=x onerror=\"window.__xss=1\">",
+          "childElements": 0,
+          "visible": true
+        },
+        "object": {
+          "text": "Rent <img src=x onerror=\"window.__xss=1\">",
+          "childElements": 0,
+          "visible": true
+        }
+      },
+      "actual": {
+        "path": "/dashboard",
+        "description": {
+          "text": "Savings <img src=x onerror=\"window.__xss=1\">",
+          "childElements": 0,
+          "visible": true
+        },
+        "object": {
+          "text": "Rent <img src=x onerror=\"window.__xss=1\">",
+          "childElements": 0,
+          "visible": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "restored text creates no element and runs no handler (reload)",
+      "input": "reload",
+      "expected": {
+        "injectedImages": [],
+        "imgWithSrcX": 0,
+        "handlerRan": false
+      },
+      "actual": {
+        "injectedImages": [],
+        "imgWithSrcX": 0,
+        "handlerRan": false
+      },
+      "passed": true
+    },
+    {
+      "name": "restore: no unexpected page or console errors",
+      "input": "whole scenario",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "name": "a typed transaction name is shown as text",
+      "input": "add transaction with object \"Rent <img src=x onerror=\\\"window.__xss=1\\\">\"",
+      "expected": {
+        "rows": 1,
+        "object": {
+          "text": "Rent <img src=x onerror=\"window.__xss=1\">",
+          "childElements": 0,
+          "visible": true
+        }
+      },
+      "actual": {
+        "rows": 1,
+        "object": {
+          "text": "Rent <img src=x onerror=\"window.__xss=1\">",
+          "childElements": 0,
+          "visible": true
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "the typed transaction name creates no element and runs no handler",
+      "input": "after the transaction",
+      "expected": {
+        "injectedImages": [],
+        "imgWithSrcX": 0,
+        "handlerRan": false
+      },
+      "actual": {
+        "injectedImages": [],
+        "imgWithSrcX": 0,
+        "handlerRan": false
+      },
+      "passed": true
+    },
+    {
+      "name": "the saved transaction keeps the same text",
+      "input": "localStorage savedAccount",
+      "expected": [
+        "Rent <img src=x onerror=\"window.__xss=1\">"
+      ],
+      "actual": [
+        "Rent <img src=x onerror=\"window.__xss=1\">"
+      ],
+      "passed": true
+    },
+    {
+      "name": "transaction: no unexpected page or console errors",
+      "input": "whole scenario",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "name": "logout clears the saved session and a reload stays on login",
+      "input": "click Logout, then reload",
+      "expected": {
+        "afterLogout": {
+          "path": "/login",
+          "savedAccount": "null"
+        },
+        "afterReload": {
+          "path": "/login",
+          "title": "Login",
+          "loginHeading": 1,
+          "payloadOnPage": false
+        }
+      },
+      "actual": {
+        "afterLogout": {
+          "path": "/login",
+          "savedAccount": "null"
+        },
+        "afterReload": {
+          "path": "/login",
+          "title": "Login",
+          "loginHeading": 1,
+          "payloadOnPage": false
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "the login page has no injected element and ran no handler",
+      "input": "after logout and reload",
+      "expected": {
+        "injectedImages": [],
+        "imgWithSrcX": 0,
+        "handlerRan": false
+      },
+      "actual": {
+        "injectedImages": [],
+        "imgWithSrcX": 0,
+        "handlerRan": false
+      },
+      "passed": true
+    },
+    {
+      "name": "logout: no unexpected page or console errors",
+      "input": "whole scenario",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "name": "a first visit stores an empty account list",
+      "input": "fresh browser, page load",
+      "expected": {
+        "accounts": "[]",
+        "savedAccount": null
+      },
+      "actual": {
+        "accounts": "[]",
+        "savedAccount": null
+      },
+      "passed": true
+    },
+    {
+      "name": "a typed description is shown as text on the dashboard",
+      "input": "register with description \"Savings <img src=x onerror=\\\"window.__xss=1\\\">\"",
+      "expected": {
+        "text": "Savings <img src=x onerror=\"window.__xss=1\">",
+        "childElements": 0,
+        "visible": true
+      },
+      "actual": {
+        "text": "Savings <img src=x onerror=\"window.__xss=1\">",
+        "childElements": 0,
+        "visible": true
+      },
+      "passed": true
+    },
+    {
+      "name": "the typed description creates no element and runs no handler",
+      "input": "after register",
+      "expected": {
+        "injectedImages": [],
+        "imgWithSrcX": 0,
+        "handlerRan": false
+      },
+      "actual": {
+        "injectedImages": [],
+        "imgWithSrcX": 0,
+        "handlerRan": false
+      },
+      "passed": true
+    },
+    {
+      "name": "the saved account keeps the same text",
+      "input": "localStorage savedAccount",
+      "expected": "Savings <img src=x onerror=\"window.__xss=1\">",
+      "actual": "Savings <img src=x onerror=\"window.__xss=1\">",
+      "passed": true
+    },
+    {
+      "name": "first visit register: no unexpected page or console errors",
+      "input": "whole scenario",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    }
+  ],
+  "failure": null
+}

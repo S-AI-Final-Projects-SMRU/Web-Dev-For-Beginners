@@ -1,0 +1,12 @@
+$ node tests/course/r59-t008.mjs   # original app.js, before the fix
+FAIL: 12/13 checks
+a first visit stores an empty account list
++ actual - expected
+
+  {
++   accounts: 'null',
+-   accounts: '[]',
+    savedAccount: null
+  }
+
+exit code: 1

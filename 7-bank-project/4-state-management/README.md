@@ -787,6 +787,34 @@ This type of architectural analysis distinguishes experienced developers who con
 
 This challenge will help you think like a professional developer who considers both user experience and application efficiency. Take your time to experiment with different approaches!
 
+## Run and Test the Finished App: Saved Text Stays Text
+
+The finished app is [`../solution/index.html`](../solution/index.html). It renders each view into `#app`, and the login view shows `#loginTitle` and `#loginHeading`. To run it:
+
+```bash
+cd 7-bank-project/solution
+npx lite-server .
+```
+
+Then open http://localhost:3000. The app keeps its accounts in `localStorage` (the `accounts` key) and the signed-in account under `savedAccount`, so you don't need the API server for this.
+
+Anything a user types is saved and later restored, so it must be shown as **text**, never parsed as HTML. The app uses `textContent` and `append()` for this, not `innerHTML`. Try it yourself:
+
+1. Register with the description `Savings <img src=x onerror="window.__xss=1">`.
+2. The dashboard shows that exact string as text. No image appears, and `window.__xss` stays `undefined`.
+3. Reload the page. The saved account is restored, and the text is still shown as text.
+4. Click Logout. `savedAccount` becomes `null`, and a reload stays on the login page.
+
+To run the automated check, run these from the repository root:
+
+```bash
+npm install
+npx playwright install chromium
+node tests/course/r59-t008.mjs
+```
+
+It runs each step above, plus adding a transaction, in a fresh browser, starting from an empty `localStorage`. It exits with code 1 if the string becomes an element, a handler runs, or the page shows an unexpected error. The only error it allows is the 404 for the missing `assets/fontawesome/css/all.min.css`.
+
 ## Post-Lecture Quiz
 
 [Post-lecture quiz](https://ff-quizzes.netlify.app/web/quiz/48)

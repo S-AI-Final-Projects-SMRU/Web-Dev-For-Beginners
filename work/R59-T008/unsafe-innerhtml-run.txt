@@ -1,0 +1,19 @@
+# Mutation: setTextByAnyId changed from textContent to innerHTML (temporary, not committed)
+$ node tests/course/r59-t008.mjs
+FAIL: 0/1 checks
+restored text is shown as text (first load)
++ actual - expected
+
+  {
+    description: {
++     childElements: 1,
++     text: 'Savings',
+-     childElements: 0,
+-     text: 'Savings <img src=x onerror="window.__xss=1">',
+      visible: true
+    },
+    object: {
+      childElements: 0,
+      text: 'Rent <img src=x onerror="window.__xss=1">',
+
+exit code: 1
