@@ -1,0 +1,199 @@
+{
+  "status": "PASS",
+  "page": "5-browser-extension/start/dist/index.html",
+  "toolVersions": {
+    "node": "v26.14.0",
+    "playwright": "1.65.2",
+    "chromium": "159.0.8154.6",
+    "os": "darwin arm64"
+  },
+  "checks": [
+    {
+      "name": "light: popup initializes without extension APIs",
+      "input": "plain web page, no chrome.runtime",
+      "expected": {
+        "extensionRuntime": false,
+        "heading": "Welcome to Your Personal Carbon Trigger!"
+      },
+      "actual": {
+        "extensionRuntime": false,
+        "heading": "Welcome to Your Personal Carbon Trigger!"
+      },
+      "passed": true
+    },
+    {
+      "name": "light: missing image keeps readable alt text",
+      "input": "header image answers 404",
+      "expected": {
+        "loaded": false,
+        "hasSize": true,
+        "insidePopup": true,
+        "aboveHeading": true,
+        "namedImages": 1
+      },
+      "actual": {
+        "loaded": false,
+        "hasSize": true,
+        "insidePopup": true,
+        "aboveHeading": true,
+        "namedImages": 1
+      },
+      "passed": true
+    },
+    {
+      "name": "light: alt text contrast is at least 4.5:1",
+      "input": "header image answers 404",
+      "expected": {
+        "meetsMinimum": true
+      },
+      "actual": {
+        "meetsMinimum": true
+      },
+      "measured": {
+        "text": "rgb(0, 0, 0)",
+        "background": "rgb(255, 255, 255)",
+        "ratio": 21
+      },
+      "passed": true
+    },
+    {
+      "name": "light: only the fixture's 404 is logged",
+      "input": "header image answers 404",
+      "expected": [
+        "/images/plants-people.png"
+      ],
+      "actual": [
+        "/images/plants-people.png"
+      ],
+      "passed": true
+    },
+    {
+      "name": "light: restored image recovers",
+      "input": "fixture removed, page reloaded",
+      "expected": {
+        "loaded": true,
+        "hasSize": true,
+        "insidePopup": true,
+        "aboveHeading": true,
+        "namedImages": 1
+      },
+      "actual": {
+        "loaded": true,
+        "hasSize": true,
+        "insidePopup": true,
+        "aboveHeading": true,
+        "namedImages": 1
+      },
+      "passed": true
+    },
+    {
+      "name": "light: no errors or external requests",
+      "input": "whole run",
+      "expected": {
+        "pageErrors": [],
+        "consoleErrors": [],
+        "externalRequests": []
+      },
+      "actual": {
+        "pageErrors": [],
+        "consoleErrors": [],
+        "externalRequests": []
+      },
+      "passed": true
+    },
+    {
+      "name": "dark: popup initializes without extension APIs",
+      "input": "plain web page, no chrome.runtime",
+      "expected": {
+        "extensionRuntime": false,
+        "heading": "Welcome to Your Personal Carbon Trigger!"
+      },
+      "actual": {
+        "extensionRuntime": false,
+        "heading": "Welcome to Your Personal Carbon Trigger!"
+      },
+      "passed": true
+    },
+    {
+      "name": "dark: missing image keeps readable alt text",
+      "input": "header image answers 404",
+      "expected": {
+        "loaded": false,
+        "hasSize": true,
+        "insidePopup": true,
+        "aboveHeading": true,
+        "namedImages": 1
+      },
+      "actual": {
+        "loaded": false,
+        "hasSize": true,
+        "insidePopup": true,
+        "aboveHeading": true,
+        "namedImages": 1
+      },
+      "passed": true
+    },
+    {
+      "name": "dark: alt text contrast is at least 4.5:1",
+      "input": "header image answers 404",
+      "expected": {
+        "meetsMinimum": true
+      },
+      "actual": {
+        "meetsMinimum": true
+      },
+      "measured": {
+        "text": "rgb(255, 255, 255)",
+        "background": "rgb(30, 31, 32)",
+        "ratio": 16.51
+      },
+      "passed": true
+    },
+    {
+      "name": "dark: only the fixture's 404 is logged",
+      "input": "header image answers 404",
+      "expected": [
+        "/images/plants-people.png"
+      ],
+      "actual": [
+        "/images/plants-people.png"
+      ],
+      "passed": true
+    },
+    {
+      "name": "dark: restored image recovers",
+      "input": "fixture removed, page reloaded",
+      "expected": {
+        "loaded": true,
+        "hasSize": true,
+        "insidePopup": true,
+        "aboveHeading": true,
+        "namedImages": 1
+      },
+      "actual": {
+        "loaded": true,
+        "hasSize": true,
+        "insidePopup": true,
+        "aboveHeading": true,
+        "namedImages": 1
+      },
+      "passed": true
+    },
+    {
+      "name": "dark: no errors or external requests",
+      "input": "whole run",
+      "expected": {
+        "pageErrors": [],
+        "consoleErrors": [],
+        "externalRequests": []
+      },
+      "actual": {
+        "pageErrors": [],
+        "consoleErrors": [],
+        "externalRequests": []
+      },
+      "passed": true
+    }
+  ],
+  "failure": null
+}

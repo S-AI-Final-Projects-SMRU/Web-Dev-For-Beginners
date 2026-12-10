@@ -1,0 +1,22 @@
+$ node tests/course/r59-t003.mjs   (before install)
+Playwright is not installed. From the repository root, run:
+  npm ci
+  npx playwright install chromium
+exit=1
+$ npm ci
+added 270 packages, and audited 271 packages in 11s
+exit=0
+$ npx playwright install chromium
+exit=0
+$ node tests/course/r59-t003.mjs
+PASS: 12/12 checks
+exit=0
+$ R59_T003_LOW_CONTRAST=1 node tests/course/r59-t003.mjs
+FAIL: 2/3 checks
+light: alt text contrast is at least 4.5:1
+exit=1
+$ R59_T003_FORCE_FAIL=1 node tests/course/r59-t003.mjs
+FAIL: 1/2 checks
+light: missing image keeps readable alt text
+exit=1
+node v26.14.0, npm 11.21.3

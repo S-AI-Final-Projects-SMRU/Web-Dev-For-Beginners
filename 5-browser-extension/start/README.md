@@ -26,3 +26,16 @@ To install on Edge, use the 'three dot' menu on the top right corner of the brow
 
 Once the API key and region is input into the extension interface, the colored dot in the browser extension bar should change to reflect your region's energy usage and give you a pointer on what energy-heavy activities would be appropriate for you to perform. The concept behind this 'dot' system was given to me by the [Energy Lollipop extension](https://energylollipop.com/) for California emissions.
 
+## Browser check: missing header image
+
+[`tests/course/r59-t003.mjs`](../../tests/course/r59-t003.mjs) serves `dist/` from a temporary local server and opens the popup page as a plain web page, without extension APIs. It checks that a missing header image leaves its alt text, "plants and people", in place with a contrast ratio of at least 4.5:1 (WCAG AA) and that the image returns after a reload.
+
+From the repository root. Playwright is a dev dependency in the root `package.json`, so `npm ci` installs it; if it is missing, the check prints these steps:
+
+```
+npm ci
+npx playwright install chromium
+node tests/course/r59-t003.mjs
+```
+
+A passing run ends with `PASS: 12/12 checks`. This check does not load the extension into Edge or Chrome, so it does not verify the toolbar popup or the manifest.
