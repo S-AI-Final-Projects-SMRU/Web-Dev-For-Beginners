@@ -1,0 +1,146 @@
+{
+  "status": "FAIL",
+  "page": "6-space-game/5-keeping-score/solution/index.html",
+  "toolVersions": {
+    "node": "v26.14.0",
+    "playwright": "1.65.2",
+    "chromium": "159.0.8154.6",
+    "os": "darwin arm64"
+  },
+  "checks": [
+    {
+      "name": "the canvas is 1024 x 768 and shows red score text bottom left",
+      "input": "page load",
+      "expected": {
+        "width": 1024,
+        "height": 768,
+        "cssWidth": 1024,
+        "cssHeight": 768,
+        "redScorePixels": true
+      },
+      "actual": {
+        "width": 1024,
+        "height": 768,
+        "cssWidth": 1024,
+        "cssHeight": 768,
+        "redScorePixels": true
+      },
+      "passed": true
+    },
+    {
+      "name": "the score is drawn as \"Points: 0\" in 30px Arial at the bottom left",
+      "input": "page load",
+      "expected": {
+        "text": "Points: 0",
+        "x": 10,
+        "y": 748,
+        "font": "30px Arial",
+        "fillStyle": "#ff0000"
+      },
+      "actual": {
+        "text": "Points: 0",
+        "x": 10,
+        "y": 748,
+        "font": "30px Arial",
+        "fillStyle": "#ff0000"
+      },
+      "passed": true
+    },
+    {
+      "name": "the game starts with 0 points, 3 lives, 3 life icons and 25 enemies",
+      "input": "page load",
+      "expected": {
+        "points": 0,
+        "life": 3,
+        "lifeIcons": 3,
+        "enemies": 25
+      },
+      "actual": {
+        "points": 0,
+        "life": 3,
+        "lifeIcons": 3,
+        "enemies": 25
+      },
+      "passed": true
+    },
+    {
+      "name": "start: no page or console errors",
+      "input": "whole scenario",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "name": "a laser that hits one enemy adds 100 points and removes that enemy",
+      "input": "Space from the start position",
+      "expected": {
+        "points": 100,
+        "enemies": 24,
+        "life": 3,
+        "score": "Points: 100",
+        "lifeIcons": 3
+      },
+      "actual": {
+        "points": 100,
+        "enemies": 24,
+        "life": 3,
+        "score": "Points: 100",
+        "lifeIcons": 3
+      },
+      "passed": true
+    },
+    {
+      "name": "one hit: no page or console errors",
+      "input": "whole scenario",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "name": "flying into one enemy loses 1 life, removes that enemy and draws 2 life icons",
+      "input": "ArrowRight x47, then ArrowUp until a crash",
+      "expected": {
+        "heroX": 702,
+        "life": 2,
+        "enemies": 24,
+        "points": 0,
+        "lifeIcons": 2,
+        "score": "Points: 0"
+      },
+      "actual": {
+        "heroX": 702,
+        "life": 2,
+        "enemies": 24,
+        "points": 0,
+        "lifeIcons": 2,
+        "score": "Points: 0"
+      },
+      "passed": true
+    },
+    {
+      "name": "crash: no page or console errors",
+      "input": "whole scenario",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "name": "one laser on the edge between two enemies scores once",
+      "input": "ArrowLeft x30 (hero.x 467 to 317), then Space",
+      "expected": {
+        "heroX": 317,
+        "points": 100,
+        "enemies": 24,
+        "score": "Points: 100"
+      },
+      "actual": {
+        "heroX": 317,
+        "points": 200,
+        "enemies": 23,
+        "score": "Points: 200"
+      },
+      "passed": false
+    }
+  ],
+  "failure": "one laser on the edge between two enemies scores once\n+ actual - expected\n\n  {\n+   enemies: 23,\n-   enemies: 24,\n    heroX: 317,\n+   points: 200,\n+   score: 'Points: 200'\n-   points: 100,\n-   score: 'Points: 100'\n  }\n"
+}

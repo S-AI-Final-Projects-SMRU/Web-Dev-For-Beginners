@@ -214,7 +214,9 @@ function updateGameObjects() {
 	// laser hit something
 	lasers.forEach((l) => {
 		enemies.forEach((m) => {
-			if (intersectRect(l.rectFromGameObject(), m.rectFromGameObject())) {
+			// A laser hits only one enemy, and an enemy is only hit once, so each hit scores 100 points.
+			// Without this check, a laser on the edge between two touching enemies destroyed both.
+			if (!l.dead && !m.dead && intersectRect(l.rectFromGameObject(), m.rectFromGameObject())) {
 				eventEmitter.emit(Messages.COLLISION_ENEMY_LASER, {
 					first: l,
 					second: m,

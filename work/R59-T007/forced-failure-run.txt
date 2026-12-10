@@ -1,0 +1,16 @@
+$ R59_T007_FORCE_FAIL=1 node tests/course/r59-t007.mjs
+FAIL: 4/5 checks
+a laser that hits one enemy adds 100 points and removes that enemy
++ actual - expected
+
+  {
+    enemies: 24,
+    life: 3,
+    lifeIcons: 3,
++   points: 100,
++   score: 'Points: 100'
+-   points: 999,
+-   score: 'Points: 999'
+  }
+
+exit code: 1
