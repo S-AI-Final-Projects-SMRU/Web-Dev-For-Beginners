@@ -1,0 +1,17 @@
+$ node tests/course/r59-t001.mjs   (before install)
+Playwright is not installed. From the repository root, run:
+  npm ci
+  npx playwright install chromium
+exit=1
+$ npm ci
+added 270 packages, and audited 271 packages in 11s
+exit=0
+$ npx playwright install chromium
+exit=0
+$ node tests/course/r59-t001.mjs
+PASS: 13 checks, pageErrors 0, consoleErrors 0
+exit=0
+$ (screen reader hint removed from index.html) node tests/course/r59-t001.mjs
+AssertionError [ERR_ASSERTION]: All plants must share one description
+exit=1
+node v26.14.0, npm 11.21.3

@@ -1,0 +1,251 @@
+{
+  "status": "PASS",
+  "targetPage": "3-terrarium/solution/index.html",
+  "toolVersions": {
+    "node": "v26.14.0",
+    "playwright": "1.65.2",
+    "chromium": "159.0.8154.6",
+    "os": "darwin arm64"
+  },
+  "checksPassed": 13,
+  "checks": [
+    {
+      "name": "source_anchors_and_tabindex",
+      "input": "Inspect #page, #plant-selection, #left-container, #plant1 and [tabindex]",
+      "expected": {
+        "allAnchorsPresent": true,
+        "positiveTabIndexCount": 0
+      },
+      "actual": {
+        "anchors": [
+          {
+            "id": "page",
+            "exists": true,
+            "width": 1264,
+            "height": 274.3125
+          },
+          {
+            "id": "plant-selection",
+            "exists": true,
+            "width": 1264,
+            "height": 0
+          },
+          {
+            "id": "left-container",
+            "exists": true,
+            "width": 212,
+            "height": 820
+          },
+          {
+            "id": "plant1",
+            "exists": true,
+            "width": 156,
+            "height": 156
+          }
+        ],
+        "positiveTabIndexCount": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "plant1_tab_focus_visible",
+      "input": "Tab to #plant1",
+      "expected": {
+        "id": "plant1",
+        "tabIndex": 0,
+        "visibleOutline": true
+      },
+      "actual": {
+        "id": "plant1",
+        "className": "plant",
+        "tabIndex": 0,
+        "role": "button",
+        "ariaPressed": "false",
+        "outlineStyle": "solid",
+        "outlineWidth": "3px"
+      },
+      "passed": true
+    },
+    {
+      "name": "tab_traversal_all_plants",
+      "input": "Sequential Tab key presses across page",
+      "expected": 14,
+      "actual": 14,
+      "passed": true
+    },
+    {
+      "name": "plant_keyboard_instructions",
+      "input": "Read aria-describedby of all .plant controls",
+      "expected": {
+        "plants": 14,
+        "describedByIds": [
+          "plant-instructions"
+        ],
+        "visuallyHidden": true
+      },
+      "actual": {
+        "plants": 14,
+        "describedByIds": [
+          "plant-instructions"
+        ],
+        "text": "Press Enter or Space to pick up or drop a plant. Use the arrow keys to move it, and hold Shift for bigger steps. Press Escape to cancel the move.",
+        "visuallyHidden": true,
+        "labels": [
+          "Plant 1",
+          "Plant 2"
+        ]
+      },
+      "passed": true
+    },
+    {
+      "name": "keyboard_grab_state",
+      "input": "Focus #plant1 and press Enter",
+      "expected": {
+        "ariaPressed": "true",
+        "dataDragging": "true",
+        "outlineStyle": "dashed"
+      },
+      "actual": {
+        "ariaPressed": "true",
+        "dataDragging": "true",
+        "hasClass": true,
+        "outlineStyle": "dashed"
+      },
+      "passed": true
+    },
+    {
+      "name": "keyboard_position_update",
+      "input": "ArrowRight, ArrowRight, ArrowDown, Shift+ArrowRight on #plant1",
+      "expected": {
+        "styleLeft": "45px",
+        "styleTop": "10px",
+        "dx": 45,
+        "dy": 10
+      },
+      "actual": {
+        "styleLeft": "45px",
+        "styleTop": "10px",
+        "x": 45,
+        "y": 20
+      },
+      "passed": true
+    },
+    {
+      "name": "keyboard_drop_cleanup",
+      "input": "Press Enter to drop #plant1, then ArrowRight",
+      "expected": {
+        "ariaPressed": "false",
+        "dataDragging": "false",
+        "styleLeft": "45px",
+        "styleTop": "10px"
+      },
+      "actual": {
+        "ariaPressed": "false",
+        "dataDragging": "false",
+        "hasClass": false,
+        "styleLeft": "45px",
+        "styleTop": "10px"
+      },
+      "passed": true
+    },
+    {
+      "name": "keyboard_escape_restore",
+      "input": "Press Space, ArrowLeft, Escape on #plant1",
+      "expected": {
+        "ariaPressed": "false",
+        "styleLeft": "45px",
+        "styleTop": "10px"
+      },
+      "actual": {
+        "ariaPressed": "false",
+        "dataDragging": "false",
+        "styleLeft": "45px",
+        "styleTop": "10px"
+      },
+      "passed": true
+    },
+    {
+      "name": "keyboard_blur_cleanup",
+      "input": "Press Enter on #plant1 then Tab to #plant2",
+      "expected": {
+        "activeId": "plant2",
+        "p1AriaPressed": "false",
+        "p1DataDragging": "false"
+      },
+      "actual": {
+        "activeId": "plant2",
+        "p1AriaPressed": "false",
+        "p1DataDragging": "false"
+      },
+      "passed": true
+    },
+    {
+      "name": "right_container_plant8_keyboard",
+      "input": "Focus #plant8, Enter, ArrowLeft, Enter",
+      "expected": {
+        "styleLeft": "-10px",
+        "ariaPressed": "false",
+        "dataDragging": "false"
+      },
+      "actual": {
+        "styleLeft": "-10px",
+        "ariaPressed": "false",
+        "dataDragging": "false"
+      },
+      "passed": true
+    },
+    {
+      "name": "pointer_drag_and_up_cleanup",
+      "input": "Mouse drag #plant2 by (+80px, +40px) and release",
+      "expected": {
+        "styleLeft": "80px",
+        "styleTop": "40px",
+        "listenersCleared": true
+      },
+      "actual": {
+        "styleLeft": "80px",
+        "styleTop": "40px",
+        "dx": 80,
+        "dy": 40,
+        "dataDragging": "false",
+        "onpointermoveNull": true,
+        "onpointerupNull": true,
+        "onpointercancelNull": true
+      },
+      "passed": true
+    },
+    {
+      "name": "pointer_cancel_cleanup",
+      "input": "Dispatch pointerdown then pointercancel on #plant3",
+      "expected": {
+        "listenersCleared": true,
+        "dataDragging": "false"
+      },
+      "actual": {
+        "moveNull": true,
+        "upNull": true,
+        "cancelNull": true,
+        "dataDragging": "false",
+        "ariaPressed": "false"
+      },
+      "passed": true
+    },
+    {
+      "name": "pointer_window_blur_cleanup",
+      "input": "Dispatch pointerdown on #plant4 then window blur",
+      "expected": {
+        "listenersCleared": true,
+        "dataDragging": "false"
+      },
+      "actual": {
+        "moveNull": true,
+        "upNull": true,
+        "cancelNull": true,
+        "dataDragging": "false"
+      },
+      "passed": true
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": []
+}

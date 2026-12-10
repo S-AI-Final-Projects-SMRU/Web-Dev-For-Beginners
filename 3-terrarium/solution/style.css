@@ -35,6 +35,22 @@ h1 {
 	max-width: 150%;
 	max-height: 150%;
 	z-index: 2;
+	cursor: grab;
+}
+
+.plant:focus,
+.plant:focus-visible {
+	outline: 3px solid #1b4d45;
+	outline-offset: 2px;
+	border-radius: 6px;
+}
+
+.plant.is-dragging,
+.plant[aria-pressed='true'] {
+	outline: 3px dashed #3a241d;
+	outline-offset: 4px;
+	cursor: grabbing;
+	z-index: 3;
 }
 
 /*https://codepen.io/Rotarepmi/pen/rjpNZY*/
@@ -205,6 +221,19 @@ footer .fab, footer .fas {
         font-size: 1rem;
         padding: 0.5rem 0.5rem;
     }
+}
+
+/* Hide text on screen but keep it for screen readers */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
 }
 
 /* ...existing code... */
