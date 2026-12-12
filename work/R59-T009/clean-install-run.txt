@@ -1,0 +1,5 @@
+$ git clone --depth 1 -b R59-T009 <fork> && npm ci
+npm notice
+$ node tests/course/r59-t009.mjs
+PASS: 28/28 checks
+exit code: 0

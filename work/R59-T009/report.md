@@ -55,3 +55,7 @@ Files: `original-code-run.txt`, `baseline.json`, `before-focus-*.png`, and `loss
 
 - At 320 px the scaled canvas text is small, about 9 px. It is fully visible, but a larger, wrapped message would need changes to `app.js` drawing code, which is outside this task's static layout fix.
 - The end message is drawn on the canvas only, so screen readers do not announce it. That is not changed here.
+
+## Clean copy
+
+A fresh clone of the branch, then `npm ci`, then the check: PASS 28/28, exit code 0 (`clean-install-run.txt`).
