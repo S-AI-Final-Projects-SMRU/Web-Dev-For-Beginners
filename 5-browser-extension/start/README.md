@@ -39,3 +39,21 @@ node tests/course/r59-t003.mjs
 ```
 
 A passing run ends with `PASS: 12/12 checks`. This check does not load the extension into Edge or Chrome, so it does not verify the toolbar popup or the manifest.
+
+## Browser check: popup layout regression
+
+The popup page is `dist/index.html`, the `default_popup` in `dist/manifest.json`. It shows the header image (`<img alt="plants and people">`, 800 px wide) and the heading "Welcome to Your Personal Carbon Trigger!". The rule `img { max-width: 100%; }` in `dist/styles.css` shrinks the image to fit the popup.
+
+[`tests/course/r59-t010.mjs`](../../tests/course/r59-t010.mjs) opens the popup at 360 px and 800 px wide. It checks that the image loads and fits, the heading sits below it, nothing scrolls sideways, and there are no errors. The page needs no extension APIs yet, so nothing is stubbed.
+
+The check then makes a temporary copy of `dist/` with only `max-width: 100%` removed. It runs the same assertion on the copy, which must reject it because the image overflows the popup. The copy is deleted afterwards, and the check confirms the real `styles.css` is unchanged.
+
+Run it from the repository root:
+
+```
+npm ci
+npx playwright install chromium
+node tests/course/r59-t010.mjs
+```
+
+A passing run ends with `PASS: 12/12 checks`. Like the check above, it opens the popup as a plain web page and does not load the extension into a browser.
