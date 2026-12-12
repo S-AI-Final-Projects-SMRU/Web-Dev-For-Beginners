@@ -1,0 +1,3 @@
+$ node tests/course/r59-t009.mjs   # after the change
+PASS: 28/28 checks
+exit code: 0
