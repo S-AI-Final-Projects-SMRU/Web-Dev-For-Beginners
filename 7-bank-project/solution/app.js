@@ -244,10 +244,13 @@ function updateRoute() {
   // Attach handlers after DOM is rendered
   attachGlobalHandlers();
 
+  // Set the title before init(): init() may redirect (e.g. to /login) and that
+  // nested route change must keep the last title, not be overwritten here.
+  document.title = route.title;
+
   if (typeof route.init === 'function') {
     Promise.resolve(route.init()).catch(err => console.error(err));
   }
-  document.title = route.title;
 }
 
 // Browser back/forward
@@ -291,12 +294,16 @@ async function register() {
 }
 
 function attachAuthHandlers() {
+  // attachGlobalHandlers() has already wired these forms on every render;
+  // adding the listeners again would run login() and register() twice per submit.
   const loginForm = qs('loginForm');
-  if (loginForm) {
+  if (loginForm && !loginForm.__wired) {
+    loginForm.__wired = true;
     loginForm.addEventListener('submit', (e) => { e.preventDefault(); login(); });
   }
   const registerForm = qs('registerForm');
-  if (registerForm) {
+  if (registerForm && !registerForm.__wired) {
+    registerForm.__wired = true;
     registerForm.addEventListener('submit', (e) => { e.preventDefault(); register(); });
   }
 }
@@ -317,6 +324,9 @@ async function updateAccountData() {
 
 async function refresh() {
   await updateAccountData();
+  // updateAccountData() already logged out when there is no account; stop here
+  // so the redirect to /login is not repeated by updateDashboard().
+  if (!state.account) return;
   updateDashboard();
 }
 

@@ -1,0 +1,22 @@
+FAIL: 1/2 checks
+first initialization builds one of each node and handler
++ actual - expected
+... Skipped lines
+
+  {
+    appChildren: 1,
+    intervals: 0,
+    nodes: {
+      balance: 0,
+...
+    submitListeners: {
++     loginForm: 2,
++     registerForm: 2,
+-     loginForm: 1,
+-     registerForm: 1,
+      transactionForm: 0
+    },
+    windowListeners: {
+      popstate: 1,
+      storage: 1
+

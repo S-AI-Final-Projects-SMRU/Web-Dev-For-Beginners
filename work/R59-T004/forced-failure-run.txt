@@ -1,0 +1,10 @@
+FAIL: 0/1 checks
+first initialization shows the login view
++ actual - expected
+
+  {
+    path: '/login',
++   title: 'Login'
+-   title: 'Sign in (deliberately wrong)'
+  }
+

@@ -1,0 +1,34 @@
+$ npm ci
+
+added 270 packages, and audited 271 packages in 11s
+
+14 packages are looking for funding
+  run `npm fund` for details
+
+17 vulnerabilities (1 low, 5 moderate, 11 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+Some issues need review, and may require choosing
+a different dependency.
+
+Run `npm audit` for details.
+npm warn install-scripts 3 packages have install scripts not yet covered by allowScripts:
+npm warn install-scripts   docsify@4.13.0 (postinstall: opencollective-postinstall)
+npm warn install-scripts   fsevents@2.3.2 (install: (install scripts present))
+npm warn install-scripts   puppeteer@1.20.0 (install: node install.js)
+npm warn install-scripts
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+exit=0
+$ npx playwright install chromium
+exit=0
+$ node tests/course/r59-t004.mjs
+PASS: 31/31 checks
+exit=0
+$ R59_T004_FORCE_FAIL=1 node tests/course/r59-t004.mjs
+FAIL: 0/1 checks
+first initialization shows the login view
++ actual - expected
+exit=1
+node v26.14.0, npm 11.21.3
