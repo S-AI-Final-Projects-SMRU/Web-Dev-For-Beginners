@@ -1,0 +1,19 @@
+$ R59_T010_FORCE_FAIL=1 node tests/course/r59-t010.mjs
+FAIL: 1/2 checks
+real popup at 360px: image fits, heading below it, no sideways scroll
++ actual - expected
+
+  {
+    extensionApis: 'undefined',
+    heading: {
+      belowImage: true,
+      insidePopup: true,
++     text: 'Welcome to Your Personal Carbon Trigger!'
+-     text: 'Welcome (deliberately wrong)'
+    },
+    horizontalScroll: false,
+    image: {
+      alt: 'plants and people',
+      fitsPopup: true,
+
+exit code: 1
