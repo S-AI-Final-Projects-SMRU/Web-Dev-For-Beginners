@@ -1,6 +1,26 @@
-<html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Space Game</title>
+    <style>
+      /* The game always draws at 1024 x 768. On narrow screens CSS shrinks the canvas to fit,
+         so the end-of-game message stays fully visible. The drawing coordinates do not change. */
+      canvas {
+        display: block;
+        max-width: 100%;
+        height: auto;
+      }
+      /* Tab can focus the game. Show where the focus is with a clear outline, outside the black canvas. */
+      canvas:focus-visible {
+        outline: 4px solid #005fcc;
+        outline-offset: 4px;
+      }
+    </style>
+  </head>
   <body>
-    <canvas id ="canvas" width="1024" height="768"></canvas>
+    <canvas id="canvas" width="1024" height="768" tabindex="0" role="application"
+      aria-label="Space game. Arrow keys move the ship, Space fires, Enter starts a new game when the game ends."></canvas>
     <script src="app.js"></script>
   </body>
 </html>
