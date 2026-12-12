@@ -1,0 +1,5 @@
+$ git clone --depth 1 -b R59-T010 <fork> && npm ci
+npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.
+$ node tests/course/r59-t010.mjs
+PASS: 12/12 checks
+exit code: 0

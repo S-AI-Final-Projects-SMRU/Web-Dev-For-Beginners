@@ -55,3 +55,7 @@ The same popup assertion that passes on the real page rejects the fixture. A sec
 ## Note on the README
 
 The run and test section is in `5-browser-extension/start/README.md`, next to the R59-T003 popup check. That is the README for the page this check opens. The lesson README, `1-about-browsers/README.md`, is the lesson text, so I didn't change it.
+
+## Clean copy
+
+A fresh clone of the branch, then `npm ci`, then the check: PASS 12/12, exit code 0 (`clean-install-run.txt`).
