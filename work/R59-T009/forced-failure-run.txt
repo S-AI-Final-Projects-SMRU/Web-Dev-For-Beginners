@@ -1,0 +1,27 @@
+$ R59_T009_FORCE_FAIL=1 node tests/course/r59-t009.mjs
+FAIL: 26/28 checks
+- desktop: losing shows the red loss message in the canvas centre
++ actual - expected
+
+  {
+    fillStyle: '#ff0000',
+    life: 0,
++   text: 'You died !!! Press [Enter] to start a new game Captain Pew Pew',
+-   text: 'You lost (deliberately wrong)',
+    x: 512,
+    y: 384
+  }
+
+- narrow: losing shows the red loss message in the canvas centre
++ actual - expected
+
+  {
+    fillStyle: '#ff0000',
+    life: 0,
++   text: 'You died !!! Press [Enter] to start a new game Captain Pew Pew',
+-   text: 'You lost (deliberately wrong)',
+    x: 512,
+    y: 384
+  }
+
+exit code: 1

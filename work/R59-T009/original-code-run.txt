@@ -1,0 +1,89 @@
+$ node tests/course/r59-t009.mjs   # original index.html, before the change
+FAIL: 21/28 checks
+- desktop: Tab focuses the game and shows a visible outline
++ actual - expected
+
+  {
++   focusVisible: false,
++   focused: 'BODY',
++   name: 'no label',
++   outlineStyle: 'none',
++   outlineWidth: '3px',
++   pixelAfter: 'rgb(255, 255, 255)',
+-   focusVisible: true,
+-   focused: 'canvas',
+-   name: 'labelled',
+-   outlineStyle: 'solid',
+-   outlineWidth: '4px',
+-   pixelAfter: 'rgb(0, 95, 204)',
+    pixelBefore: 'rgb(255, 255, 255)'
+  }
+
+- desktop: keys still control the ship while the game has focus
++ actual - expected
+
+  {
+    moved: 20,
++   stillFocused: 'BODY'
+-   stillFocused: 'canvas'
+  }
+
+- narrow: the whole loss message is on screen
++ actual - expected
+
+  {
+    insideCanvas: true,
++   insideViewport: false
+-   insideViewport: true
+  }
+
+- narrow: the whole victory message is on screen
++ actual - expected
+
+  {
+    insideCanvas: true,
++   insideViewport: false
+-   insideViewport: true
+  }
+
+- narrow: the 1024x768 game fits the viewport at 4:3 with no sideways scrolling
++ actual - expected
+
+  {
+    aspectRatio: 1.33,
+    drawingBuffer: '1024x768',
++   fitsViewport: false,
++   horizontalScroll: true
+-   fitsViewport: true,
+-   horizontalScroll: false
+  }
+
+- narrow: Tab focuses the game and shows a visible outline
++ actual - expected
+
+  {
++   focusVisible: false,
++   focused: 'BODY',
++   name: 'no label',
++   outlineStyle: 'none',
++   outlineWidth: '3px',
++   pixelAfter: 'rgb(255, 255, 255)',
+-   focusVisible: true,
+-   focused: 'canvas',
+-   name: 'labelled',
+-   outlineStyle: 'solid',
+-   outlineWidth: '4px',
+-   pixelAfter: 'rgb(0, 95, 204)',
+    pixelBefore: 'rgb(255, 255, 255)'
+  }
+
+- narrow: keys still control the ship while the game has focus
++ actual - expected
+
+  {
+    moved: 20,
++   stillFocused: 'BODY'
+-   stillFocused: 'canvas'
+  }
+
+exit code: 1

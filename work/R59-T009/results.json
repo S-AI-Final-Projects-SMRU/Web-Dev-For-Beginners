@@ -1,0 +1,386 @@
+{
+  "status": "PASS",
+  "page": "6-space-game/6-end-condition/solution/index.html",
+  "widths": [
+    {
+      "name": "desktop",
+      "width": 1280,
+      "height": 800
+    },
+    {
+      "name": "narrow",
+      "width": 320,
+      "height": 640
+    }
+  ],
+  "reducedMotion": "reduce",
+  "toolVersions": {
+    "node": "v26.14.0",
+    "playwright": "1.65.2",
+    "chromium": "159.0.8154.6",
+    "os": "darwin arm64"
+  },
+  "checks": [
+    {
+      "name": "desktop: reduced motion is emulated",
+      "input": "desktop (1280px), reduced motion",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "desktop: ArrowLeft moves the ship 20 px and Space fires",
+      "input": "desktop (1280px), reduced motion; ArrowLeft, Space",
+      "expected": {
+        "moved": -20,
+        "lasers": 1
+      },
+      "actual": {
+        "moved": -20,
+        "lasers": 1
+      },
+      "passed": true
+    },
+    {
+      "name": "desktop: losing shows the red loss message in the canvas centre",
+      "input": "desktop (1280px), reduced motion; fly into enemies until life 0",
+      "expected": {
+        "text": "You died !!! Press [Enter] to start a new game Captain Pew Pew",
+        "fillStyle": "#ff0000",
+        "x": 512,
+        "y": 384,
+        "life": 0
+      },
+      "actual": {
+        "text": "You died !!! Press [Enter] to start a new game Captain Pew Pew",
+        "fillStyle": "#ff0000",
+        "x": 512,
+        "y": 384,
+        "life": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "desktop: the whole loss message is on screen",
+      "input": "desktop (1280px), reduced motion",
+      "expected": {
+        "insideCanvas": true,
+        "insideViewport": true
+      },
+      "actual": {
+        "insideCanvas": true,
+        "insideViewport": true
+      },
+      "passed": true
+    },
+    {
+      "name": "desktop: Enter starts a new game",
+      "input": "desktop (1280px), reduced motion; Enter after the loss",
+      "expected": {
+        "points": 0,
+        "life": 3,
+        "enemies": 25,
+        "score": "Points: 0"
+      },
+      "actual": {
+        "points": 0,
+        "life": 3,
+        "enemies": 25,
+        "score": "Points: 0"
+      },
+      "passed": true
+    },
+    {
+      "name": "desktop controls and loss: no page or console errors",
+      "input": "whole scenario",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "name": "desktop: set-up leaves one enemy",
+      "input": "win set-up",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "name": "desktop: winning shows the green victory message in the canvas centre",
+      "input": "desktop (1280px), reduced motion; shoot the last enemy",
+      "expected": {
+        "text": "Victory!!! Pew Pew... - Press [Enter] to start a new game Captain Pew Pew",
+        "fillStyle": "#008000",
+        "x": 512,
+        "y": 384
+      },
+      "actual": {
+        "text": "Victory!!! Pew Pew... - Press [Enter] to start a new game Captain Pew Pew",
+        "fillStyle": "#008000",
+        "x": 512,
+        "y": 384
+      },
+      "passed": true
+    },
+    {
+      "name": "desktop: the whole victory message is on screen",
+      "input": "desktop (1280px), reduced motion",
+      "expected": {
+        "insideCanvas": true,
+        "insideViewport": true
+      },
+      "actual": {
+        "insideCanvas": true,
+        "insideViewport": true
+      },
+      "passed": true
+    },
+    {
+      "name": "desktop win: no page or console errors",
+      "input": "whole scenario",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "name": "desktop: the 1024x768 game fits the viewport at 4:3 with no sideways scrolling",
+      "input": "desktop (1280px), reduced motion",
+      "expected": {
+        "drawingBuffer": "1024x768",
+        "fitsViewport": true,
+        "aspectRatio": 1.33,
+        "horizontalScroll": false
+      },
+      "actual": {
+        "drawingBuffer": "1024x768",
+        "fitsViewport": true,
+        "aspectRatio": 1.33,
+        "horizontalScroll": false
+      },
+      "passed": true
+    },
+    {
+      "name": "desktop: Tab focuses the game and shows a visible outline",
+      "input": "desktop (1280px), reduced motion; press Tab",
+      "expected": {
+        "focused": "canvas",
+        "focusVisible": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "4px",
+        "name": "labelled",
+        "pixelBefore": "rgb(255, 255, 255)",
+        "pixelAfter": "rgb(0, 95, 204)"
+      },
+      "actual": {
+        "focused": "canvas",
+        "focusVisible": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "4px",
+        "name": "labelled",
+        "pixelBefore": "rgb(255, 255, 255)",
+        "pixelAfter": "rgb(0, 95, 204)"
+      },
+      "passed": true
+    },
+    {
+      "name": "desktop: keys still control the ship while the game has focus",
+      "input": "desktop (1280px), reduced motion; ArrowRight after Tab",
+      "expected": {
+        "moved": 20,
+        "stillFocused": "canvas"
+      },
+      "actual": {
+        "moved": 20,
+        "stillFocused": "canvas"
+      },
+      "passed": true
+    },
+    {
+      "name": "desktop layout and focus: no page or console errors",
+      "input": "whole scenario",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "name": "narrow: reduced motion is emulated",
+      "input": "narrow (320px), reduced motion",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "narrow: ArrowLeft moves the ship 20 px and Space fires",
+      "input": "narrow (320px), reduced motion; ArrowLeft, Space",
+      "expected": {
+        "moved": -20,
+        "lasers": 1
+      },
+      "actual": {
+        "moved": -20,
+        "lasers": 1
+      },
+      "passed": true
+    },
+    {
+      "name": "narrow: losing shows the red loss message in the canvas centre",
+      "input": "narrow (320px), reduced motion; fly into enemies until life 0",
+      "expected": {
+        "text": "You died !!! Press [Enter] to start a new game Captain Pew Pew",
+        "fillStyle": "#ff0000",
+        "x": 512,
+        "y": 384,
+        "life": 0
+      },
+      "actual": {
+        "text": "You died !!! Press [Enter] to start a new game Captain Pew Pew",
+        "fillStyle": "#ff0000",
+        "x": 512,
+        "y": 384,
+        "life": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "narrow: the whole loss message is on screen",
+      "input": "narrow (320px), reduced motion",
+      "expected": {
+        "insideCanvas": true,
+        "insideViewport": true
+      },
+      "actual": {
+        "insideCanvas": true,
+        "insideViewport": true
+      },
+      "passed": true
+    },
+    {
+      "name": "narrow: Enter starts a new game",
+      "input": "narrow (320px), reduced motion; Enter after the loss",
+      "expected": {
+        "points": 0,
+        "life": 3,
+        "enemies": 25,
+        "score": "Points: 0"
+      },
+      "actual": {
+        "points": 0,
+        "life": 3,
+        "enemies": 25,
+        "score": "Points: 0"
+      },
+      "passed": true
+    },
+    {
+      "name": "narrow controls and loss: no page or console errors",
+      "input": "whole scenario",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "name": "narrow: set-up leaves one enemy",
+      "input": "win set-up",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "name": "narrow: winning shows the green victory message in the canvas centre",
+      "input": "narrow (320px), reduced motion; shoot the last enemy",
+      "expected": {
+        "text": "Victory!!! Pew Pew... - Press [Enter] to start a new game Captain Pew Pew",
+        "fillStyle": "#008000",
+        "x": 512,
+        "y": 384
+      },
+      "actual": {
+        "text": "Victory!!! Pew Pew... - Press [Enter] to start a new game Captain Pew Pew",
+        "fillStyle": "#008000",
+        "x": 512,
+        "y": 384
+      },
+      "passed": true
+    },
+    {
+      "name": "narrow: the whole victory message is on screen",
+      "input": "narrow (320px), reduced motion",
+      "expected": {
+        "insideCanvas": true,
+        "insideViewport": true
+      },
+      "actual": {
+        "insideCanvas": true,
+        "insideViewport": true
+      },
+      "passed": true
+    },
+    {
+      "name": "narrow win: no page or console errors",
+      "input": "whole scenario",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "name": "narrow: the 1024x768 game fits the viewport at 4:3 with no sideways scrolling",
+      "input": "narrow (320px), reduced motion",
+      "expected": {
+        "drawingBuffer": "1024x768",
+        "fitsViewport": true,
+        "aspectRatio": 1.33,
+        "horizontalScroll": false
+      },
+      "actual": {
+        "drawingBuffer": "1024x768",
+        "fitsViewport": true,
+        "aspectRatio": 1.33,
+        "horizontalScroll": false
+      },
+      "passed": true
+    },
+    {
+      "name": "narrow: Tab focuses the game and shows a visible outline",
+      "input": "narrow (320px), reduced motion; press Tab",
+      "expected": {
+        "focused": "canvas",
+        "focusVisible": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "4px",
+        "name": "labelled",
+        "pixelBefore": "rgb(255, 255, 255)",
+        "pixelAfter": "rgb(0, 95, 204)"
+      },
+      "actual": {
+        "focused": "canvas",
+        "focusVisible": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "4px",
+        "name": "labelled",
+        "pixelBefore": "rgb(255, 255, 255)",
+        "pixelAfter": "rgb(0, 95, 204)"
+      },
+      "passed": true
+    },
+    {
+      "name": "narrow: keys still control the ship while the game has focus",
+      "input": "narrow (320px), reduced motion; ArrowRight after Tab",
+      "expected": {
+        "moved": 20,
+        "stillFocused": "canvas"
+      },
+      "actual": {
+        "moved": 20,
+        "stillFocused": "canvas"
+      },
+      "passed": true
+    },
+    {
+      "name": "narrow layout and focus: no page or console errors",
+      "input": "whole scenario",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    }
+  ],
+  "failure": null
+}
