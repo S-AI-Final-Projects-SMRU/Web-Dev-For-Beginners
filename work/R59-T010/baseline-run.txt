@@ -1,0 +1,3 @@
+$ node tests/course/r59-t010.mjs   # unchanged popup (baseline: the app needs no change)
+PASS: 12/12 checks
+exit code: 0

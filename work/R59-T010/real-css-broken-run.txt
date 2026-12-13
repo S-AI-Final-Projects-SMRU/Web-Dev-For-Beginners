@@ -1,0 +1,28 @@
+# Temporary edit (not committed): max-width: 100% removed from the img rule in the REAL dist/styles.css
+$ node tests/course/r59-t010.mjs
+FAIL: 1/2 checks
+real popup at 360px: image fits, heading below it, no sideways scroll
++ actual - expected
+
+  {
+    extensionApis: 'undefined',
+    heading: {
+      belowImage: true,
+      insidePopup: true,
+      text: 'Welcome to Your Personal Carbon Trigger!'
+    },
++   horizontalScroll: true,
+-   horizontalScroll: false,
+    image: {
+      alt: 'plants and people',
++     fitsPopup: false,
+-     fitsPopup: true,
+      loaded: true,
++     maxWidth: 'none'
+-     maxWidth: '100%'
+    },
+    title: 'My Carbon Trigger',
+    width: 360
+  }
+
+exit code: 1

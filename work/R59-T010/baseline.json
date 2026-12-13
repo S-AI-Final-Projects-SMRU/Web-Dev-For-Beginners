@@ -1,0 +1,244 @@
+{
+  "status": "PASS",
+  "page": "5-browser-extension/start/dist/index.html",
+  "fixture": "temporary copy of dist/ with `max-width: 100%` removed from the img rule in styles.css",
+  "toolVersions": {
+    "node": "v26.14.0",
+    "playwright": "1.65.2",
+    "chromium": "159.0.8154.6",
+    "os": "darwin arm64"
+  },
+  "checks": [
+    {
+      "name": "the manifest opens dist/index.html as the popup",
+      "input": "dist/manifest.json",
+      "expected": {
+        "manifestVersion": 3,
+        "popup": "index.html",
+        "popupExists": true
+      },
+      "actual": {
+        "manifestVersion": 3,
+        "popup": "index.html",
+        "popupExists": true
+      },
+      "passed": true
+    },
+    {
+      "name": "real popup at 360px: image fits, heading below it, no sideways scroll",
+      "input": "dist/index.html, viewport 360x600",
+      "expected": {
+        "title": "My Carbon Trigger",
+        "image": {
+          "alt": "plants and people",
+          "loaded": true,
+          "maxWidth": "100%",
+          "fitsPopup": true
+        },
+        "heading": {
+          "text": "Welcome to Your Personal Carbon Trigger!",
+          "belowImage": true,
+          "insidePopup": true
+        },
+        "horizontalScroll": false,
+        "extensionApis": "undefined",
+        "width": 360
+      },
+      "actual": {
+        "title": "My Carbon Trigger",
+        "image": {
+          "alt": "plants and people",
+          "loaded": true,
+          "maxWidth": "100%",
+          "fitsPopup": true
+        },
+        "heading": {
+          "text": "Welcome to Your Personal Carbon Trigger!",
+          "belowImage": true,
+          "insidePopup": true
+        },
+        "horizontalScroll": false,
+        "extensionApis": "undefined",
+        "width": 360
+      },
+      "passed": true
+    },
+    {
+      "name": "real popup at 360px: no page or console errors",
+      "input": "dist/index.html, viewport 360x600",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "name": "real popup at 800px: image fits, heading below it, no sideways scroll",
+      "input": "dist/index.html, viewport 800x600",
+      "expected": {
+        "title": "My Carbon Trigger",
+        "image": {
+          "alt": "plants and people",
+          "loaded": true,
+          "maxWidth": "100%",
+          "fitsPopup": true
+        },
+        "heading": {
+          "text": "Welcome to Your Personal Carbon Trigger!",
+          "belowImage": true,
+          "insidePopup": true
+        },
+        "horizontalScroll": false,
+        "extensionApis": "undefined",
+        "width": 800
+      },
+      "actual": {
+        "title": "My Carbon Trigger",
+        "image": {
+          "alt": "plants and people",
+          "loaded": true,
+          "maxWidth": "100%",
+          "fitsPopup": true
+        },
+        "heading": {
+          "text": "Welcome to Your Personal Carbon Trigger!",
+          "belowImage": true,
+          "insidePopup": true
+        },
+        "horizontalScroll": false,
+        "extensionApis": "undefined",
+        "width": 800
+      },
+      "passed": true
+    },
+    {
+      "name": "real popup at 800px: no page or console errors",
+      "input": "dist/index.html, viewport 800x600",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "name": "the real stylesheet has the image rule the popup relies on",
+      "input": "dist/styles.css",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "the fixture differs from the real popup only by that one rule",
+      "input": "fixture styles.css",
+      "expected": {
+        "ruleRemoved": true,
+        "sameOtherwise": true
+      },
+      "actual": {
+        "ruleRemoved": true,
+        "sameOtherwise": true
+      },
+      "passed": true
+    },
+    {
+      "name": "fixture at 360px: the popup assertion rejects it",
+      "input": "fixture without max-width, viewport 360x600",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "fixture at 360px: rejected because the image overflows the popup",
+      "input": "fixture without max-width, viewport 360x600",
+      "expected": {
+        "title": "My Carbon Trigger",
+        "image": {
+          "alt": "plants and people",
+          "loaded": true,
+          "maxWidth": "none",
+          "fitsPopup": false
+        },
+        "heading": {
+          "text": "Welcome to Your Personal Carbon Trigger!",
+          "belowImage": true,
+          "insidePopup": true
+        },
+        "horizontalScroll": true,
+        "extensionApis": "undefined",
+        "width": 360,
+        "errors": []
+      },
+      "actual": {
+        "title": "My Carbon Trigger",
+        "image": {
+          "alt": "plants and people",
+          "loaded": true,
+          "maxWidth": "none",
+          "fitsPopup": false
+        },
+        "heading": {
+          "text": "Welcome to Your Personal Carbon Trigger!",
+          "belowImage": true,
+          "insidePopup": true
+        },
+        "horizontalScroll": true,
+        "extensionApis": "undefined",
+        "width": 360,
+        "errors": []
+      },
+      "passed": true
+    },
+    {
+      "name": "fixture at 800px: the popup assertion rejects it",
+      "input": "fixture without max-width, viewport 800x600",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "name": "fixture at 800px: rejected because the image overflows the popup",
+      "input": "fixture without max-width, viewport 800x600",
+      "expected": {
+        "title": "My Carbon Trigger",
+        "image": {
+          "alt": "plants and people",
+          "loaded": true,
+          "maxWidth": "none",
+          "fitsPopup": false
+        },
+        "heading": {
+          "text": "Welcome to Your Personal Carbon Trigger!",
+          "belowImage": true,
+          "insidePopup": true
+        },
+        "horizontalScroll": true,
+        "extensionApis": "undefined",
+        "width": 800,
+        "errors": []
+      },
+      "actual": {
+        "title": "My Carbon Trigger",
+        "image": {
+          "alt": "plants and people",
+          "loaded": true,
+          "maxWidth": "none",
+          "fitsPopup": false
+        },
+        "heading": {
+          "text": "Welcome to Your Personal Carbon Trigger!",
+          "belowImage": true,
+          "insidePopup": true
+        },
+        "horizontalScroll": true,
+        "extensionApis": "undefined",
+        "width": 800,
+        "errors": []
+      },
+      "passed": true
+    },
+    {
+      "name": "the real stylesheet is unchanged after the run",
+      "input": "sha256 of dist/styles.css",
+      "expected": "f2ed6790f6a2f4d4dc6db8553e2bce2eada2bb4096f6f8121d5ee6d95810a5dc",
+      "actual": "f2ed6790f6a2f4d4dc6db8553e2bce2eada2bb4096f6f8121d5ee6d95810a5dc",
+      "passed": true
+    }
+  ],
+  "failure": null
+}
